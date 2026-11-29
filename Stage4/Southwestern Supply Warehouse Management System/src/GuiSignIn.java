@@ -48,8 +48,6 @@ public class GuiSignIn extends javax.swing.JFrame {
         lblName = new javax.swing.JLabel();
         lblPassword = new javax.swing.JLabel();
         lblID = new javax.swing.JLabel();
-        txtErrorMessages = new javax.swing.JTextField();
-        txtErrorMessages.setVisible(false);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -63,6 +61,8 @@ public class GuiSignIn extends javax.swing.JFrame {
 
         txtName.addActionListener(this::txtNameActionPerformed);
 
+        txtID.addActionListener(this::txtIDActionPerformed);
+
         txtPassword.addActionListener(this::txtPasswordActionPerformed);
 
         btnSubmit.setText("Submit");
@@ -73,9 +73,6 @@ public class GuiSignIn extends javax.swing.JFrame {
         lblPassword.setText("Password");
 
         lblID.setText("ID");
-
-        txtErrorMessages.setEditable(false);
-        txtErrorMessages.addActionListener(this::txtErrorMessagesActionPerformed);
 
         javax.swing.GroupLayout pnlSignInLayout = new javax.swing.GroupLayout(pnlSignIn);
         pnlSignIn.setLayout(pnlSignInLayout);
@@ -88,23 +85,20 @@ public class GuiSignIn extends javax.swing.JFrame {
                 .addGap(15, 15, 15)
                 .addGroup(pnlSignInLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlSignInLayout.createSequentialGroup()
-                        .addGroup(pnlSignInLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtID, javax.swing.GroupLayout.DEFAULT_SIZE, 200, Short.MAX_VALUE)
-                            .addComponent(txtPassword))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGap(212, 212, 212)
                         .addComponent(lblID))
                     .addGroup(pnlSignInLayout.createSequentialGroup()
                         .addGroup(pnlSignInLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(txtSignIn, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(pnlSignInLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblPassword)
                             .addComponent(lblName))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
-                .addGroup(pnlSignInLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtErrorMessages, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnSubmit, javax.swing.GroupLayout.Alignment.TRAILING))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 123, Short.MAX_VALUE)
+                .addComponent(btnSubmit)
                 .addGap(14, 14, 14))
         );
         pnlSignInLayout.setVerticalGroup(
@@ -114,28 +108,23 @@ public class GuiSignIn extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlSignInLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlSignInLayout.createSequentialGroup()
+                        .addGap(87, 87, 87)
+                        .addComponent(btnSubmit))
+                    .addGroup(pnlSignInLayout.createSequentialGroup()
                         .addComponent(txtSignIn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addGroup(pnlSignInLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lblName))
                         .addGap(18, 18, 18)
-                        .addGroup(pnlSignInLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblPassword)))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlSignInLayout.createSequentialGroup()
-                        .addComponent(txtErrorMessages, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(10, 10, 10)))
-                .addGroup(pnlSignInLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlSignInLayout.createSequentialGroup()
-                        .addGap(23, 23, 23)
-                        .addGroup(pnlSignInLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblID)))
-                    .addGroup(pnlSignInLayout.createSequentialGroup()
-                        .addGap(16, 16, 16)
-                        .addComponent(btnSubmit)))
-                .addContainerGap(56, Short.MAX_VALUE))
+                        .addGroup(pnlSignInLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblPassword)
+                            .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(16, 16, 16)
+                .addGroup(pnlSignInLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblID))
+                .addContainerGap(58, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -169,16 +158,14 @@ public class GuiSignIn extends javax.swing.JFrame {
         try {
             enteredIDAsInt = Integer.parseInt(enteredID);
         } catch (NumberFormatException e) {
-            txtErrorMessages.setText("ID must be a number.");
-            txtErrorMessages.setVisible(true);
+            javax.swing.JOptionPane.showMessageDialog(this, "ID must be a valid number.", "Sign In Error", javax.swing.JOptionPane.ERROR_MESSAGE);
             return;
         }
 
         Person person = personCatalogue.searchForPersonByID(enteredIDAsInt);
 
         if (person == null || !(person instanceof Staff)) {
-            txtErrorMessages.setText("Sign in is invalid.");
-            txtErrorMessages.setVisible(true);
+            javax.swing.JOptionPane.showMessageDialog(this, "No staff member found with ID: " + enteredIDAsInt, "Sign In Failed", javax.swing.JOptionPane.ERROR_MESSAGE);
             return;
         }
 
@@ -189,8 +176,7 @@ public class GuiSignIn extends javax.swing.JFrame {
             new MainMenuGUI(warehouse, orderCatalogue, personCatalogue, staff).setVisible(true);
             this.dispose();
         } else {
-            txtErrorMessages.setText("Sign in is invalid.");
-            txtErrorMessages.setVisible(true);
+            javax.swing.JOptionPane.showMessageDialog(this, "Incorrect name, password, or ID.", "Sign In Failed", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnSubmitActionPerformed
 
@@ -198,9 +184,9 @@ public class GuiSignIn extends javax.swing.JFrame {
                 // TODO add your handling code here:
     }//GEN-LAST:event_txtNameActionPerformed
 
-    private void txtErrorMessagesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtErrorMessagesActionPerformed
+    private void txtIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtIDActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtErrorMessagesActionPerformed
+    }//GEN-LAST:event_txtIDActionPerformed
 
     /**
      * @param args the command line arguments
@@ -233,7 +219,6 @@ public class GuiSignIn extends javax.swing.JFrame {
     private javax.swing.JLabel lblName;
     private javax.swing.JLabel lblPassword;
     private javax.swing.JPanel pnlSignIn;
-    private javax.swing.JTextField txtErrorMessages;
     private javax.swing.JTextField txtID;
     private javax.swing.JTextField txtLogo;
     private javax.swing.JTextField txtName;
