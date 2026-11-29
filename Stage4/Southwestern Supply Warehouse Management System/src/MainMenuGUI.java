@@ -58,6 +58,7 @@ public class MainMenuGUI extends javax.swing.JFrame {
         btnWarehouseMenu.setText("Warehouse Menu");
 
         btnSaveAndQuit.setText("Save and Quit");
+        btnSaveAndQuit.addActionListener(this::btnSaveAndQuitActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -99,6 +100,12 @@ public class MainMenuGUI extends javax.swing.JFrame {
     private void btnOrderMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOrderMenuActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnOrderMenuActionPerformed
+
+    private void btnSaveAndQuitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveAndQuitActionPerformed
+        FileManager.saveEverything();
+        javax.swing.JOptionPane.showMessageDialog(this, "All data saved!");
+        System.exit(0);
+    }//GEN-LAST:event_btnSaveAndQuitActionPerformed
 
     /**
      * @param args the command line arguments
