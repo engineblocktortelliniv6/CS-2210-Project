@@ -20,7 +20,7 @@ public class Main {
             System.out.println("Ah, well... anyways, let's continue to the main execution of the program.");
         }
         
-        // Load serialized data from data.dat
+        // Load data from data.dat
         Object[] loadedData = FileManager.loadEverything();
         if (loadedData == null) {
             DataInit.initializeData();
@@ -33,7 +33,7 @@ public class Main {
         FileManager.orderCatalogue = orderCatalogue;
         FileManager.personCatalogue = personCatalogue;
 
-        //Calling GuiSignIn
+        //Call GuiSignIn
         new GuiSignIn(warehouse, orderCatalogue, personCatalogue).setVisible(true);
 
     }
