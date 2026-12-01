@@ -114,8 +114,7 @@ public class MainMenuGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_btnWarehouseMenuActionPerformed
 
     private void btnPeopleMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPeopleMenuActionPerformed
-        //TODO add call once PeopleGUI class is finished
-        //new PeopleGUI(personCatalogue).setVisible(true);
+      new PeopleGUI(personCatalogue).setVisible(true);
     }//GEN-LAST:event_btnPeopleMenuActionPerformed
 
     /**
