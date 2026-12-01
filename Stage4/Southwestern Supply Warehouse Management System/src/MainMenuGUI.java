@@ -54,8 +54,10 @@ public class MainMenuGUI extends javax.swing.JFrame {
         btnOrderMenu.addActionListener(this::btnOrderMenuActionPerformed);
 
         btnPeopleMenu.setText("People Menu");
+        btnPeopleMenu.addActionListener(this::btnPeopleMenuActionPerformed);
 
         btnWarehouseMenu.setText("Warehouse Menu");
+        btnWarehouseMenu.addActionListener(this::btnWarehouseMenuActionPerformed);
 
         btnSaveAndQuit.setText("Save and Quit");
         btnSaveAndQuit.addActionListener(this::btnSaveAndQuitActionPerformed);
@@ -106,6 +108,15 @@ public class MainMenuGUI extends javax.swing.JFrame {
         javax.swing.JOptionPane.showMessageDialog(this, "All data saved!");
         System.exit(0);
     }//GEN-LAST:event_btnSaveAndQuitActionPerformed
+
+    private void btnWarehouseMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnWarehouseMenuActionPerformed
+        new WarehouseGUI().setVisible(true); //TODO add parameters (warehouse, personCatalogue) once WarehouseGUI code is finished
+    }//GEN-LAST:event_btnWarehouseMenuActionPerformed
+
+    private void btnPeopleMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPeopleMenuActionPerformed
+        //TODO add call once PeopleGUI class is finished
+        //new PeopleGUI(personCatalogue).setVisible(true);
+    }//GEN-LAST:event_btnPeopleMenuActionPerformed
 
     /**
      * @param args the command line arguments
