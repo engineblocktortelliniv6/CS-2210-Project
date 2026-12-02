@@ -1,12 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 
 /**
  *
  * @author nick
  */
+import javax.swing.table.DefaultTableModel;
+
 public class PeopleGUI extends javax.swing.JFrame {
     
     private PersonCatalogue personCatalogue;
@@ -23,6 +21,51 @@ public class PeopleGUI extends javax.swing.JFrame {
     public PeopleGUI(PersonCatalogue personCatalogue){
         this();
         this.personCatalogue = personCatalogue;
+        refreshTables();
+    }
+    
+    public void refreshTables()
+    {
+        if (personCatalogue == null)
+        {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error. No person catalogue to read from");
+            return;
+        }
+        
+        DefaultTableModel staffModel = (DefaultTableModel) tblStaff.getModel();
+        DefaultTableModel customerModel = (DefaultTableModel) tblCustomers.getModel();
+        DefaultTableModel supplierModel = (DefaultTableModel) tblSuppliers.getModel();
+        
+        staffModel.setRowCount(0);
+        customerModel.setRowCount(0);
+        supplierModel.setRowCount(0);
+        
+        for (Person p : personCatalogue.getCatalogue()) {
+        if (p instanceof Staff s) {
+        staffModel.addRow(new Object[]{
+            s.getPersonId(),
+            s.getName(),
+            s.getPhoneNumber(),
+            s.getJobTitle(),
+            s.isAdmin()
+        });
+        } else if (p instanceof Customer c) {
+        customerModel.addRow(new Object[]{
+            c.getPersonId(),
+            c.getName(),
+            c.getPhoneNumber(),
+            c.getAddress()
+        });
+        } else if (p instanceof Supplier sup) {
+        supplierModel.addRow(new Object[]{
+            sup.getPersonId(),
+            sup.getName(),
+            sup.getPhoneNumber(),
+            sup.getAddress()
+        });
+        
+        }
+    }
     }
 
     /**
@@ -37,7 +80,8 @@ public class PeopleGUI extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         peopleTabs = new javax.swing.JTabbedPane();
         staffTab = new javax.swing.JPanel();
-        tblStaff = new javax.swing.JScrollPane();
+        scrollStaff = new javax.swing.JScrollPane();
+        tblStaff = new javax.swing.JTable();
         btnAddStaff = new javax.swing.JButton();
         btnRemoveByID = new javax.swing.JButton();
         btnRemoveByName = new javax.swing.JButton();
@@ -53,7 +97,8 @@ public class PeopleGUI extends javax.swing.JFrame {
         btnSearchByName1 = new javax.swing.JButton();
         btnSearchByID1 = new javax.swing.JButton();
         searchBox1 = new javax.swing.JTextField();
-        tblStaff1 = new javax.swing.JScrollPane();
+        scrollCustomers = new javax.swing.JScrollPane();
+        tblCustomers = new javax.swing.JTable();
         suppliersTab = new javax.swing.JPanel();
         btnAddSupplier = new javax.swing.JButton();
         btnRemoveByID2 = new javax.swing.JButton();
@@ -62,10 +107,29 @@ public class PeopleGUI extends javax.swing.JFrame {
         btnSearchByName2 = new javax.swing.JButton();
         btnSearchByID2 = new javax.swing.JButton();
         searchBox2 = new javax.swing.JTextField();
-        tblStaff2 = new javax.swing.JScrollPane();
+        scrollSuppliers = new javax.swing.JScrollPane();
+        tblSuppliers = new javax.swing.JTable();
 
         jLabel1.setFont(new java.awt.Font("Inter", 0, 18)); // NOI18N
         jLabel1.setText("People");
+
+        tblStaff.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Name", "Phone", "Job Title", "Admin"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        scrollStaff.setViewportView(tblStaff);
 
         btnAddStaff.setText("Add Staff");
 
@@ -84,7 +148,7 @@ public class PeopleGUI extends javax.swing.JFrame {
         staffTab.setLayout(staffTabLayout);
         staffTabLayout.setHorizontalGroup(
             staffTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(tblStaff)
+            .addComponent(scrollStaff, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffTabLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(staffTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -106,7 +170,7 @@ public class PeopleGUI extends javax.swing.JFrame {
         staffTabLayout.setVerticalGroup(
             staffTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(staffTabLayout.createSequentialGroup()
-                .addComponent(tblStaff, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(scrollStaff, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(staffTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAddStaff)
@@ -139,6 +203,24 @@ public class PeopleGUI extends javax.swing.JFrame {
 
         btnSearchByID1.setText("Search By ID");
 
+        tblCustomers.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Name", "Phone", "Address"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        scrollCustomers.setViewportView(tblCustomers);
+
         javax.swing.GroupLayout customerTabLayout = new javax.swing.GroupLayout(customerTab);
         customerTab.setLayout(customerTabLayout);
         customerTabLayout.setHorizontalGroup(
@@ -160,12 +242,12 @@ public class PeopleGUI extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(searchBox1)))
                 .addContainerGap())
-            .addComponent(tblStaff1)
+            .addComponent(scrollCustomers, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
         );
         customerTabLayout.setVerticalGroup(
             customerTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, customerTabLayout.createSequentialGroup()
-                .addComponent(tblStaff1, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(scrollCustomers, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(customerTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAddCustomer)
@@ -197,6 +279,24 @@ public class PeopleGUI extends javax.swing.JFrame {
 
         btnSearchByID2.setText("Search By ID");
 
+        tblSuppliers.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ID", "Name", "Phone", "Address"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        scrollSuppliers.setViewportView(tblSuppliers);
+
         javax.swing.GroupLayout suppliersTabLayout = new javax.swing.GroupLayout(suppliersTab);
         suppliersTab.setLayout(suppliersTabLayout);
         suppliersTabLayout.setHorizontalGroup(
@@ -218,12 +318,12 @@ public class PeopleGUI extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(searchBox2)))
                 .addContainerGap())
-            .addComponent(tblStaff2)
+            .addComponent(scrollSuppliers, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)
         );
         suppliersTabLayout.setVerticalGroup(
             suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(suppliersTabLayout.createSequentialGroup()
-                .addComponent(tblStaff2, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(scrollSuppliers, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 7, Short.MAX_VALUE)
                 .addGroup(suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnRemoveByName2)
@@ -338,13 +438,16 @@ public class PeopleGUI extends javax.swing.JFrame {
     private javax.swing.JPanel customerTab;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JTabbedPane peopleTabs;
+    private javax.swing.JScrollPane scrollCustomers;
+    private javax.swing.JScrollPane scrollStaff;
+    private javax.swing.JScrollPane scrollSuppliers;
     private javax.swing.JTextField searchBox;
     private javax.swing.JTextField searchBox1;
     private javax.swing.JTextField searchBox2;
     private javax.swing.JPanel staffTab;
     private javax.swing.JPanel suppliersTab;
-    private javax.swing.JScrollPane tblStaff;
-    private javax.swing.JScrollPane tblStaff1;
-    private javax.swing.JScrollPane tblStaff2;
+    private javax.swing.JTable tblCustomers;
+    private javax.swing.JTable tblStaff;
+    private javax.swing.JTable tblSuppliers;
     // End of variables declaration//GEN-END:variables
 }
