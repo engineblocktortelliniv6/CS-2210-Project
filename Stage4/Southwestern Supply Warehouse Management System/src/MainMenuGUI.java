@@ -110,7 +110,7 @@ public class MainMenuGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_btnSaveAndQuitActionPerformed
 
     private void btnWarehouseMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnWarehouseMenuActionPerformed
-        new WarehouseGUI().setVisible(true); //TODO add parameters (warehouse, personCatalogue) once WarehouseGUI code is finished
+        new WarehouseGUI(warehouse).setVisible(true);
     }//GEN-LAST:event_btnWarehouseMenuActionPerformed
 
     private void btnPeopleMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPeopleMenuActionPerformed
