@@ -101,6 +101,7 @@ public class MainMenuGUI extends javax.swing.JFrame {
 
     private void btnOrderMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOrderMenuActionPerformed
         // TODO add your handling code here:
+        //new OrderMenuGUI(orderCatalogue).setVisible(true);
     }//GEN-LAST:event_btnOrderMenuActionPerformed
 
     private void btnSaveAndQuitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveAndQuitActionPerformed
