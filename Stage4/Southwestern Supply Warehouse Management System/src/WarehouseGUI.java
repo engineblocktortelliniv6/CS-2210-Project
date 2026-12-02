@@ -27,7 +27,7 @@ public class WarehouseGUI extends javax.swing.JFrame {
             Product p = warehouse.getProducts().get(i);
             model.addRow(new Object[] {
                 p.getProductID(), p.getName(), p.getPrice()});
-        } 
+        }
     }
 
     /**

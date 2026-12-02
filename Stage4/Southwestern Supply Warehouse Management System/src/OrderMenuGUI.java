@@ -8,6 +8,9 @@ public class OrderMenuGUI extends javax.swing.JFrame {
 
     private OrderCatalogue orderCatalogue;
     
+    public OrderMenuGUI() {
+        initComponents();
+    }
     /**
      * Creates new form OrderMenuGUI
      * @param orderCatalogue the orderCatalogue that this object will have
@@ -15,6 +18,7 @@ public class OrderMenuGUI extends javax.swing.JFrame {
     public OrderMenuGUI(OrderCatalogue orderCatalogue) {
         this.orderCatalogue = orderCatalogue;
         initComponents();
+        loadInventory();
     }
     
     /**
@@ -24,10 +28,10 @@ public class OrderMenuGUI extends javax.swing.JFrame {
         javax.swing.table.DefaultTableModel model =
                 (javax.swing.table.DefaultTableModel) jTable1.getModel();
         model.setRowCount(0);
-        for (int i = 0; i < warehouse.getProducts().size(); i++) {
-            Order p = orderCatalogue.getProducts().get(i);
+        for (int i = 0; i < orderCatalogue.getCatalogue().size(); i++) {
+            Order p = orderCatalogue.getCatalogue().get(i);
             model.addRow(new Object[] {
-                p.getProductID(), p.getName(), p.getPrice()}
+                p.getOrderID(), p.getOrderStatus(), p.getOrderer().getName(), p.getOrderDate() }
             );
         } 
     }
@@ -51,17 +55,17 @@ public class OrderMenuGUI extends javax.swing.JFrame {
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "ID", "Products", "Delivery Status", "Orderer", "Date"
+                "ID", "Delivery Status", "Orderer", "Date"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false
+                false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -74,7 +78,6 @@ public class OrderMenuGUI extends javax.swing.JFrame {
             jTable1.getColumnModel().getColumn(1).setResizable(false);
             jTable1.getColumnModel().getColumn(2).setResizable(false);
             jTable1.getColumnModel().getColumn(3).setResizable(false);
-            jTable1.getColumnModel().getColumn(4).setResizable(false);
         }
 
         addOrderBtn.setText("Add Order");
