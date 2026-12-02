@@ -34,19 +34,262 @@ public class PeopleGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel1 = new javax.swing.JLabel();
+        peopleTabs = new javax.swing.JTabbedPane();
+        staffTab = new javax.swing.JPanel();
+        tblStaff = new javax.swing.JScrollPane();
+        btnAddStaff = new javax.swing.JButton();
+        btnRemoveByID = new javax.swing.JButton();
+        btnRemoveByName = new javax.swing.JButton();
+        btnPrintStaff = new javax.swing.JButton();
+        searchBox = new javax.swing.JTextField();
+        btnSearchByName = new javax.swing.JButton();
+        btnSearchByID = new javax.swing.JButton();
+        customerTab = new javax.swing.JPanel();
+        btnAddCustomer = new javax.swing.JButton();
+        btnRemoveByID1 = new javax.swing.JButton();
+        btnRemoveByName1 = new javax.swing.JButton();
+        btnPrintCustomer = new javax.swing.JButton();
+        btnSearchByName1 = new javax.swing.JButton();
+        btnSearchByID1 = new javax.swing.JButton();
+        searchBox1 = new javax.swing.JTextField();
+        tblStaff1 = new javax.swing.JScrollPane();
+        suppliersTab = new javax.swing.JPanel();
+        btnAddSupplier = new javax.swing.JButton();
+        btnRemoveByID2 = new javax.swing.JButton();
+        btnRemoveByName2 = new javax.swing.JButton();
+        btnPrintSupplier = new javax.swing.JButton();
+        btnSearchByName2 = new javax.swing.JButton();
+        btnSearchByID2 = new javax.swing.JButton();
+        searchBox2 = new javax.swing.JTextField();
+        tblStaff2 = new javax.swing.JScrollPane();
+
+        jLabel1.setFont(new java.awt.Font("Inter", 0, 18)); // NOI18N
+        jLabel1.setText("People");
+
+        btnAddStaff.setText("Add Staff");
+
+        btnRemoveByID.setText("Remove By ID");
+        btnRemoveByID.addActionListener(this::btnRemoveByIDActionPerformed);
+
+        btnRemoveByName.setText("Remove By Name");
+
+        btnPrintStaff.setText("Print Staff Report");
+
+        btnSearchByName.setText("Search By Name");
+
+        btnSearchByID.setText("Search By ID");
+
+        javax.swing.GroupLayout staffTabLayout = new javax.swing.GroupLayout(staffTab);
+        staffTab.setLayout(staffTabLayout);
+        staffTabLayout.setHorizontalGroup(
+            staffTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(tblStaff)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffTabLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(staffTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffTabLayout.createSequentialGroup()
+                        .addComponent(btnSearchByName, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnSearchByID)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(searchBox))
+                    .addComponent(btnPrintStaff, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffTabLayout.createSequentialGroup()
+                        .addComponent(btnAddStaff, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnRemoveByID)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnRemoveByName, javax.swing.GroupLayout.DEFAULT_SIZE, 178, Short.MAX_VALUE)))
+                .addContainerGap())
+        );
+        staffTabLayout.setVerticalGroup(
+            staffTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(staffTabLayout.createSequentialGroup()
+                .addComponent(tblStaff, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(staffTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnAddStaff)
+                    .addComponent(btnRemoveByID)
+                    .addComponent(btnRemoveByName))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnPrintStaff)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(staffTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(searchBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSearchByName)
+                    .addComponent(btnSearchByID))
+                .addContainerGap(49, Short.MAX_VALUE))
+        );
+
+        peopleTabs.addTab("Staff", staffTab);
+
+        btnAddCustomer.setText("Add Customer");
+        btnAddCustomer.addActionListener(this::btnAddCustomerActionPerformed);
+
+        btnRemoveByID1.setText("Remove By ID");
+        btnRemoveByID1.addActionListener(this::btnRemoveByID1ActionPerformed);
+
+        btnRemoveByName1.setText("Remove By Name");
+
+        btnPrintCustomer.setText("Print Customer Report");
+        btnPrintCustomer.addActionListener(this::btnPrintCustomerActionPerformed);
+
+        btnSearchByName1.setText("Search By Name");
+
+        btnSearchByID1.setText("Search By ID");
+
+        javax.swing.GroupLayout customerTabLayout = new javax.swing.GroupLayout(customerTab);
+        customerTab.setLayout(customerTabLayout);
+        customerTabLayout.setHorizontalGroup(
+            customerTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(customerTabLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(customerTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(customerTabLayout.createSequentialGroup()
+                        .addComponent(btnAddCustomer)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnRemoveByID1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnRemoveByName1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(btnPrintCustomer, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(customerTabLayout.createSequentialGroup()
+                        .addComponent(btnSearchByName1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnSearchByID1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(searchBox1)))
+                .addContainerGap())
+            .addComponent(tblStaff1)
+        );
+        customerTabLayout.setVerticalGroup(
+            customerTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, customerTabLayout.createSequentialGroup()
+                .addComponent(tblStaff1, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(customerTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnAddCustomer)
+                    .addComponent(btnRemoveByID1)
+                    .addComponent(btnRemoveByName1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnPrintCustomer)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(customerTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnSearchByName1)
+                    .addComponent(btnSearchByID1)
+                    .addComponent(searchBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(49, Short.MAX_VALUE))
+        );
+
+        peopleTabs.addTab("Customers", customerTab);
+
+        btnAddSupplier.setText("Add Supplier");
+        btnAddSupplier.addActionListener(this::btnAddSupplierActionPerformed);
+
+        btnRemoveByID2.setText("Remove By ID");
+        btnRemoveByID2.addActionListener(this::btnRemoveByID2ActionPerformed);
+
+        btnRemoveByName2.setText("Remove By Name");
+
+        btnPrintSupplier.setText("Print Supplier Report");
+
+        btnSearchByName2.setText("Search By Name");
+
+        btnSearchByID2.setText("Search By ID");
+
+        javax.swing.GroupLayout suppliersTabLayout = new javax.swing.GroupLayout(suppliersTab);
+        suppliersTab.setLayout(suppliersTabLayout);
+        suppliersTabLayout.setHorizontalGroup(
+            suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(suppliersTabLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(suppliersTabLayout.createSequentialGroup()
+                        .addComponent(btnAddSupplier)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnRemoveByID2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnRemoveByName2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(btnPrintSupplier, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(suppliersTabLayout.createSequentialGroup()
+                        .addComponent(btnSearchByName2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnSearchByID2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(searchBox2)))
+                .addContainerGap())
+            .addComponent(tblStaff2)
+        );
+        suppliersTabLayout.setVerticalGroup(
+            suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(suppliersTabLayout.createSequentialGroup()
+                .addComponent(tblStaff2, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 7, Short.MAX_VALUE)
+                .addGroup(suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnRemoveByName2)
+                    .addComponent(btnRemoveByID2)
+                    .addComponent(btnAddSupplier))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnPrintSupplier)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnSearchByName2)
+                    .addComponent(btnSearchByID2)
+                    .addComponent(searchBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(48, 48, 48))
+        );
+
+        peopleTabs.addTab("Suppliers", suppliersTab);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(166, 166, 166)
+                .addComponent(jLabel1)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(peopleTabs)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(peopleTabs)
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnRemoveByIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveByIDActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnRemoveByIDActionPerformed
+
+    private void btnRemoveByID1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveByID1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnRemoveByID1ActionPerformed
+
+    private void btnAddCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddCustomerActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAddCustomerActionPerformed
+
+    private void btnAddSupplierActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddSupplierActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAddSupplierActionPerformed
+
+    private void btnRemoveByID2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveByID2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnRemoveByID2ActionPerformed
+
+    private void btnPrintCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrintCustomerActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnPrintCustomerActionPerformed
 
     /**
      * @param args the command line arguments
@@ -74,5 +317,34 @@ public class PeopleGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAddCustomer;
+    private javax.swing.JButton btnAddStaff;
+    private javax.swing.JButton btnAddSupplier;
+    private javax.swing.JButton btnPrintCustomer;
+    private javax.swing.JButton btnPrintStaff;
+    private javax.swing.JButton btnPrintSupplier;
+    private javax.swing.JButton btnRemoveByID;
+    private javax.swing.JButton btnRemoveByID1;
+    private javax.swing.JButton btnRemoveByID2;
+    private javax.swing.JButton btnRemoveByName;
+    private javax.swing.JButton btnRemoveByName1;
+    private javax.swing.JButton btnRemoveByName2;
+    private javax.swing.JButton btnSearchByID;
+    private javax.swing.JButton btnSearchByID1;
+    private javax.swing.JButton btnSearchByID2;
+    private javax.swing.JButton btnSearchByName;
+    private javax.swing.JButton btnSearchByName1;
+    private javax.swing.JButton btnSearchByName2;
+    private javax.swing.JPanel customerTab;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JTabbedPane peopleTabs;
+    private javax.swing.JTextField searchBox;
+    private javax.swing.JTextField searchBox1;
+    private javax.swing.JTextField searchBox2;
+    private javax.swing.JPanel staffTab;
+    private javax.swing.JPanel suppliersTab;
+    private javax.swing.JScrollPane tblStaff;
+    private javax.swing.JScrollPane tblStaff1;
+    private javax.swing.JScrollPane tblStaff2;
     // End of variables declaration//GEN-END:variables
 }
