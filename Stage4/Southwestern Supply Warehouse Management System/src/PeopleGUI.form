@@ -82,11 +82,11 @@
                           </Group>
                           <Component id="btnPrintStaff" alignment="1" max="32767" attributes="0"/>
                           <Group type="102" alignment="1" attributes="0">
-                              <Component id="btnAddStaff" min="-2" pref="82" max="-2" attributes="0"/>
+                              <Component id="btnAddStaff" pref="120" max="32767" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="btnRemoveByID" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="btnRemoveByName" pref="178" max="32767" attributes="0"/>
+                              <Component id="btnRemoveByName" min="-2" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
