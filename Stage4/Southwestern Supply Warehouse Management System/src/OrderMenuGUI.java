@@ -6,34 +6,11 @@ public class OrderMenuGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(OrderMenuGUI.class.getName());
 
-    private OrderCatalogue orderCatalogue;
-    
-    public OrderMenuGUI() {
-        initComponents();
-    }
     /**
      * Creates new form OrderMenuGUI
-     * @param orderCatalogue the orderCatalogue that this object will have
      */
-    public OrderMenuGUI(OrderCatalogue orderCatalogue) {
-        this.orderCatalogue = orderCatalogue;
+    public OrderMenuGUI() {
         initComponents();
-        loadInventory();
-    }
-    
-    /**
-     * This method loads the data from the orderCatalogue, into the table
-     */
-    private void loadInventory() {
-        javax.swing.table.DefaultTableModel model =
-                (javax.swing.table.DefaultTableModel) jTable1.getModel();
-        model.setRowCount(0);
-        for (int i = 0; i < orderCatalogue.getCatalogue().size(); i++) {
-            Order p = orderCatalogue.getCatalogue().get(i);
-            model.addRow(new Object[] {
-                p.getOrderID(), p.getOrderStatus(), p.getOrderer().getName(), p.getOrderDate() }
-            );
-        } 
     }
 
     /**
@@ -48,24 +25,24 @@ public class OrderMenuGUI extends javax.swing.JFrame {
         jScrollPane2 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         addOrderBtn = new javax.swing.JButton();
-        printOrderReportBtn = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "ID", "Delivery Status", "Orderer", "Date"
+                "ID", "Products", "Delivery Status", "Orderer", "Date"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false
+                false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -78,13 +55,14 @@ public class OrderMenuGUI extends javax.swing.JFrame {
             jTable1.getColumnModel().getColumn(1).setResizable(false);
             jTable1.getColumnModel().getColumn(2).setResizable(false);
             jTable1.getColumnModel().getColumn(3).setResizable(false);
+            jTable1.getColumnModel().getColumn(4).setResizable(false);
         }
 
         addOrderBtn.setText("Add Order");
         addOrderBtn.addActionListener(this::addOrderBtnActionPerformed);
 
-        printOrderReportBtn.setText("Print Order Report");
-        printOrderReportBtn.addActionListener(this::printOrderReportBtnActionPerformed);
+        jButton3.setText("Print Order Report");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
         jLabel1.setText("Order Menu");
 
@@ -104,7 +82,7 @@ public class OrderMenuGUI extends javax.swing.JFrame {
                 .addGap(29, 29, 29)
                 .addComponent(addOrderBtn)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(printOrderReportBtn)
+                .addComponent(jButton3)
                 .addGap(20, 20, 20))
         );
         layout.setVerticalGroup(
@@ -117,7 +95,7 @@ public class OrderMenuGUI extends javax.swing.JFrame {
                 .addGap(44, 44, 44)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(addOrderBtn)
-                    .addComponent(printOrderReportBtn))
+                    .addComponent(jButton3))
                 .addContainerGap(91, Short.MAX_VALUE))
         );
 
@@ -128,9 +106,9 @@ public class OrderMenuGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_addOrderBtnActionPerformed
 
-    private void printOrderReportBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_printOrderReportBtnActionPerformed
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_printOrderReportBtnActionPerformed
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -159,9 +137,9 @@ public class OrderMenuGUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton addOrderBtn;
+    private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;
-    private javax.swing.JButton printOrderReportBtn;
     // End of variables declaration//GEN-END:variables
 }
