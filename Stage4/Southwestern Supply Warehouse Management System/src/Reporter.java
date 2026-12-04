@@ -23,7 +23,27 @@ public class Reporter {
             System.out.print("  " + catalogue.get(i).getName());
             System.out.println();
         }
+    }
 
+    /**
+     * This method gets the string of the information related to an order.
+     * @param order the order that we want to extract the information of
+     * @return the string with the information that we need
+     */
+    public String getOrderString(Order order) {
+        String orderString = "";
+        orderString += "Order ID: " + order.getOrderID() + "\n";
+        orderString += "Order Type: " + order.getOrderType() + "\n";
+        orderString += "Order Date: " + order.getOrderDate() + "\n";
+        orderString += "Order Status: " + order.getOrderStatus() + "\n";
+        orderString += "Staff: " + order.getStaff().getName() + "\n";
+        orderString += "Orderer: " + order.getOrderer().getName() + "\n";
+        orderString += "Products: ";
+        ProductCatalogue catalogue = order.getProducts();
+        for (int i = 0; i < catalogue.size(); i++) {
+            orderString += "  " + catalogue.get(i).getName() + "\n";
+        }
+        return orderString;
     }
 
     /**
@@ -54,6 +74,19 @@ public class Reporter {
         for (Order order : orderCatalogue.getCatalogue()) {
             printOrder(order);
         }
+    }
+
+    /**
+     * Constructs a string that has all of the information related to all orders in an ordercatalogue
+     * @param orderCatalogue the catalogue that we will extract the information from
+     * @returns the string representing the information
+     */
+    public String getOrdersString(OrderCatalogue orderCatalogue) {
+        String returnString = "";
+        for (Order order : orderCatalogue.getCatalogue()) {
+            returnString += getOrderString(order);
+        }
+        return returnString;
     }
 
     /**

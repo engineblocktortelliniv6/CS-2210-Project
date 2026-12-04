@@ -1,4 +1,3 @@
-
 /**
  * @author Xavier Cheney
  * Created on December 2, 2026
