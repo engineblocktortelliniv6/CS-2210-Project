@@ -66,6 +66,12 @@ public class OrderCatalogue implements Serializable {
         return orders.get(index);
     }
 
+    /**Gets the size of this catalogue, aka the number of orders in the arraylist
+     * @return the number of items in this catalogue.*/
+    public int size() {
+        return orders.size();
+    }
+
     @Override
     public String toString() {
         return orders.toString();

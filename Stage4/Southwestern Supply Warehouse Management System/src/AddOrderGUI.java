@@ -12,6 +12,7 @@ public class AddOrderGUI extends javax.swing.JFrame {
     private PersonCatalogue personCatalogue;
     private Warehouse warehouse;
     private Staff signInStaff;
+    private ProductCatalogue productsToOrder;
     
     /**
      * Creates new form AddOrderGUI
@@ -59,9 +60,9 @@ public class AddOrderGUI extends javax.swing.JFrame {
     
     private void populateNameOfOrdererDropdown() {
         nameOfOrdererDropdownMenu.removeAllItems();
-        for (int i = 0; i < personCatalogue.getCatalogue().size(); i++ ) {
+        for (int i = 0; i < personCatalogue.size(); i++ ) {
             Person p = personCatalogue.get(i);
-            if (p instanceof Staff) {} else {
+            if (p instanceof Supplier) {
                 nameOfOrdererDropdownMenu.addItem(p.getName());
             }
         }
@@ -70,14 +71,24 @@ public class AddOrderGUI extends javax.swing.JFrame {
     private void populateProductToOrderDropdown() {
         productToOrderDropdownMenu.removeAllItems();
         String nameOfOrderer = (String) nameOfOrdererDropdownMenu.getSelectedItem();
-        System.out.println(nameOfOrderer);
+        for (int i = 0; i < orderCatalogue.size(); i++ ) {
+            Person p = orderCatalogue.get(i).getOrderer();
+            if (p.getName().equals(nameOfOrderer)) {
+                Supplier s = (Supplier) p;
+                productsToOrder = s.getProducts();
+                for (int j = 0; j < productsToOrder.size(); i++ ) {
+                    productToOrderDropdownMenu.addItem(productsToOrder.get(j).getName());
+                }
+                break;
+            }
+        }
     }
 
     /**
      * Take the information in this object and adds it to the orderCatalogue
      */
     public void addOrder() {
-        Integer ID = Integer.parseInt(orderIDLable.getText());
+        int ID = Integer.parseInt(orderIDLable.getText());
 
         String personName = (String) nameOfOrdererDropdownMenu.getSelectedItem();
         Person orderer = personCatalogue.searchForPersonByName(personName);
