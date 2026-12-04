@@ -3,7 +3,6 @@ import java.util.ArrayList;
 
 /**
  * Manages a catalogue of orders
- * 
  * @author Tamara Galstian
  * Created on October 14, 2026
  */
@@ -19,7 +18,6 @@ public class OrderCatalogue implements Serializable {
 
     /**
      * Gets the list of orders
-     * 
      * @return the list of orders
      */
     public ArrayList<Order> getCatalogue() {
@@ -28,7 +26,6 @@ public class OrderCatalogue implements Serializable {
 
     /**
      * Adds an order to the catalogue
-     * 
      * @param order the order to add
      */
     public void addOrder(Order order) {
@@ -37,7 +34,6 @@ public class OrderCatalogue implements Serializable {
 
     /**
      * Removes an order from the catalogue by its ID
-     * 
      * @param orderID the ID of the order to remove
      */
     public void removeOrderByID(int orderID) {
@@ -49,7 +45,6 @@ public class OrderCatalogue implements Serializable {
 
     /**
      * Searches for an order by its ID
-     * 
      * @param orderID the ID of the order to find
      * @return the order if found, or null if no such order exists
      */
@@ -60,6 +55,15 @@ public class OrderCatalogue implements Serializable {
             }
         }
         return null;
+    }
+
+    /**
+     * Gets the order at an index
+     * @param index the index at which we want to retrieve the order
+     * @return the order that was found at that index
+     */
+    public Order get(int index) {
+        return orders.get(index);
     }
 
     @Override

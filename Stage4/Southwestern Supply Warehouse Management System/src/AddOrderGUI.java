@@ -8,6 +8,8 @@ public class AddOrderGUI extends javax.swing.JFrame {
 
     private OrderCatalogue orderCatalogue;
     private PersonCatalogue personCatalogue;
+    private Warehouse warehouse;
+    private Staff signInStaff;
     
     /**
      * Creates new form AddOrderGUI
@@ -16,11 +18,30 @@ public class AddOrderGUI extends javax.swing.JFrame {
         initComponents();
     }
     
-    public AddOrderGUI(OrderCatalogue orderCatalogue, PersonCatalogue personCatalogue) {
+    public AddOrderGUI(OrderCatalogue orderCatalogue, PersonCatalogue personCatalogue, Warehouse warehouse, Staff signInStaff) {
         this();
         this.orderCatalogue = orderCatalogue;
         this.personCatalogue = personCatalogue;
+        this.warehouse = warehouse;
+        this.signInStaff = signInStaff;
+        setID();
         populateNameOfOrdererDropdown();
+        populateProductToOrderDropdown();
+    }
+
+    /**
+     * Fills the id field so that the user doesn't have to
+     * with a value that they're likely to use.
+     */
+    private void setID() {
+        int largest = orderCatalogue.get(0).getOrderID();
+        for (int i = 0; i < orderCatalogue.getCatalogue().size(); i++ ) {
+            if (orderCatalogue.get(i).getOrderID() > largest) {
+                largest = orderCatalogue.get(i).getOrderID();
+            }
+        }
+        largest ++;
+        orderIDTextField.setText(String.valueOf(largest));
     }
     
     private void populateNameOfOrdererDropdown() {
@@ -32,7 +53,43 @@ public class AddOrderGUI extends javax.swing.JFrame {
             }
         }
     }
+    
+    private void populateProductToOrderDropdown() {
+        productToOrderDropdownMenu.removeAllItems();
+        String nameOfOrderer = (String) nameOfOrdererDropdownMenu.getSelectedItem();
+        System.out.println(nameOfOrderer);
+    }
 
+    /**
+     * Take the information in this object and adds it to the orderCatalogue
+     */
+    public void addOrder() {
+        Integer ID = Integer.parseInt(orderIDLable.getText());
+
+        String personName = (String) nameOfOrdererDropdownMenu.getSelectedItem();
+        Person orderer = personCatalogue.searchForPersonByName(personName);
+        if (orderer == null) {
+            System.out.println("Person not found in catalogue. Add order operation aborted.");
+            return;
+        }
+
+        String prodName = (String) productToOrderDropdownMenu.getSelectedItem();
+        Product product = warehouse.searchForProductByName(prodName);
+        if (product == null) {
+            System.out.println("Product not found in warehouse inventory. Add order operation aborted.");
+            return;
+        }
+
+        ProductCatalogue catalogue = new ProductCatalogue();
+        catalogue.addProduct(product);
+
+        String date = dateTextField.getText();
+
+        Order newOrder = new Order(ID, catalogue, orderer, signInStaff, date);
+        orderCatalogue.addOrder(newOrder);
+        System.out.println("Order " + ID + " has been placed successfully.");
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -55,7 +112,7 @@ public class AddOrderGUI extends javax.swing.JFrame {
         productToOrderLable = new javax.swing.JLabel();
         dateLable = new javax.swing.JLabel();
         dateTextField = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
+        submitButton = new javax.swing.JButton();
         errorMessageLabel = new javax.swing.JLabel();
 
         jList1.setModel(new javax.swing.AbstractListModel<String>() {
@@ -84,7 +141,8 @@ public class AddOrderGUI extends javax.swing.JFrame {
 
         dateTextField.addActionListener(this::dateTextFieldActionPerformed);
 
-        jButton1.setText("submit");
+        submitButton.setText("submit");
+        submitButton.addActionListener(this::submitButtonActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -115,7 +173,7 @@ public class AddOrderGUI extends javax.swing.JFrame {
                                         .addGap(0, 0, Short.MAX_VALUE))))
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jButton1)
+                                    .addComponent(submitButton)
                                     .addComponent(errorMessageLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(0, 0, Short.MAX_VALUE)))))
                 .addContainerGap(121, Short.MAX_VALUE))
@@ -144,7 +202,7 @@ public class AddOrderGUI extends javax.swing.JFrame {
                     .addComponent(dateLable)
                     .addComponent(dateTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton1)
+                .addComponent(submitButton)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 59, Short.MAX_VALUE)
                 .addComponent(errorMessageLabel)
                 .addContainerGap())
@@ -156,6 +214,11 @@ public class AddOrderGUI extends javax.swing.JFrame {
     private void dateTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dateTextFieldActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_dateTextFieldActionPerformed
+
+    private void submitButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitButtonActionPerformed
+        addOrder();
+        this.setVisible(false);
+    }//GEN-LAST:event_submitButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -186,7 +249,6 @@ public class AddOrderGUI extends javax.swing.JFrame {
     private javax.swing.JLabel dateLable;
     private javax.swing.JTextField dateTextField;
     private javax.swing.JLabel errorMessageLabel;
-    private javax.swing.JButton jButton1;
     private javax.swing.JList<String> jList1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
@@ -197,6 +259,7 @@ public class AddOrderGUI extends javax.swing.JFrame {
     private javax.swing.JTextField orderIDTextField;
     private javax.swing.JComboBox<String> productToOrderDropdownMenu;
     private javax.swing.JLabel productToOrderLable;
+    private javax.swing.JButton submitButton;
     private javax.swing.JLabel titleLbl;
     // End of variables declaration//GEN-END:variables
 }

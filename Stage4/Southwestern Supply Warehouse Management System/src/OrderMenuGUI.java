@@ -8,6 +8,8 @@ public class OrderMenuGUI extends javax.swing.JFrame {
 
     private OrderCatalogue orderCatalogue;
     private PersonCatalogue personCatalogue;
+    private Warehouse warehouse;
+    private Staff signInStaff;
     
     /**
      * Creates new form OrderMenuGUI
@@ -16,10 +18,12 @@ public class OrderMenuGUI extends javax.swing.JFrame {
         initComponents();
     }
     
-    public OrderMenuGUI(OrderCatalogue orderCatalogue, PersonCatalogue personCatalogue) {
+    public OrderMenuGUI(OrderCatalogue orderCatalogue, PersonCatalogue personCatalogue, Warehouse warehouse, Staff signInStaff) {
         this();
         this.orderCatalogue = orderCatalogue;
         this.personCatalogue = personCatalogue;
+        this.warehouse = warehouse;
+        this.signInStaff = signInStaff;
         refreshTable();
     }
     
@@ -127,7 +131,7 @@ public class OrderMenuGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void addOrderButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addOrderButtonActionPerformed
-        new AddOrderGUI(orderCatalogue, personCatalogue).setVisible(true);
+        new AddOrderGUI(orderCatalogue, personCatalogue, warehouse, signInStaff).setVisible(true);
     }//GEN-LAST:event_addOrderButtonActionPerformed
 
     private void printOrdersButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_printOrdersButtonActionPerformed
