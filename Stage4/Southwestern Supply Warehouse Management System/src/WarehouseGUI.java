@@ -58,6 +58,7 @@ public class WarehouseGUI extends javax.swing.JFrame {
         jTextField2 = new javax.swing.JTextField();
         jButton5 = new javax.swing.JButton();
         jButton6 = new javax.swing.JButton();
+        btnUpdate = new javax.swing.JButton();
 
         javax.swing.GroupLayout jDialog1Layout = new javax.swing.GroupLayout(jDialog1.getContentPane());
         jDialog1.getContentPane().setLayout(jDialog1Layout);
@@ -121,6 +122,9 @@ public class WarehouseGUI extends javax.swing.JFrame {
         jButton6.setText("Search by name");
         jButton6.addActionListener(this::jButton6ActionPerformed);
 
+        btnUpdate.setText("Update");
+        btnUpdate.addActionListener(this::btnUpdateActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -136,12 +140,13 @@ public class WarehouseGUI extends javax.swing.JFrame {
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jButton1)
                                 .addGap(20, 20, 20)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jButton5)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addComponent(jButton3)
-                                        .addGap(18, 18, 18)
-                                        .addComponent(jButton2)))))))
+                                .addComponent(jButton3)
+                                .addGap(18, 18, 18)
+                                .addComponent(jButton2))
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                .addComponent(btnUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jButton5)))))
                 .addGap(15, 15, 15))
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -170,7 +175,9 @@ public class WarehouseGUI extends javax.swing.JFrame {
                     .addComponent(jButton3)
                     .addComponent(jButton2))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton5)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton5)
+                    .addComponent(btnUpdate))
                 .addGap(26, 26, 26)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -298,6 +305,59 @@ public class WarehouseGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_jButton6ActionPerformed
 
+    private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
+        String idInput = JOptionPane.showInputDialog(this, "Enter Product ID to update:");
+        if (idInput == null) return;
+
+        int id;
+        try {
+            id = Integer.parseInt(idInput.trim());
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "ID must be a number.");
+            return;
+        }
+
+        Product p = warehouse.searchForProductByID(id);
+        if (p == null) {
+            JOptionPane.showMessageDialog(this, "Product not found.");
+            return;
+        }
+
+        String[] options = {"Name", "Price"};
+        String choice = (String) JOptionPane.showInputDialog(
+                this,
+                "Select field to update for " + p.getName() + ":",
+                "Update Product",
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                options,
+                options[0]
+        );
+        if (choice == null) return;
+
+        switch (choice) {
+            case "Name" -> {
+                String newName = JOptionPane.showInputDialog(this, "Enter new Product Name:", p.getName());
+                if (newName == null || newName.isBlank()) return;
+                p.setName(newName.trim());
+            }
+            case "Price" -> {
+                String newPriceInput = JOptionPane.showInputDialog(this, "Enter new Price:", p.getPrice());
+                if (newPriceInput == null) return;
+                try {
+                    double newPrice = Double.parseDouble(newPriceInput.trim());
+                    p.setPrice(newPrice);
+                } catch (NumberFormatException e) {
+                    JOptionPane.showMessageDialog(this, "Price must be a valid number.");
+                    return;
+                }
+            }
+        }
+
+        loadInventory();
+        JOptionPane.showMessageDialog(this, "Product updated.");
+    }//GEN-LAST:event_btnUpdateActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -328,6 +388,7 @@ public class WarehouseGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnUpdate;
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.ButtonGroup buttonGroup2;
     private javax.swing.JButton jButton1;
