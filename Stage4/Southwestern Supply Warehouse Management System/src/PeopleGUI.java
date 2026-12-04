@@ -122,6 +122,7 @@ private String formatSupplier(Supplier sup) {
         btnPrintStaff = new javax.swing.JButton();
         btnSearchByName = new javax.swing.JButton();
         btnSearchByID = new javax.swing.JButton();
+        BtnUpdateInfo = new javax.swing.JButton();
         customerTab = new javax.swing.JPanel();
         btnAddCustomer = new javax.swing.JButton();
         btnRemoveByID1 = new javax.swing.JButton();
@@ -131,6 +132,7 @@ private String formatSupplier(Supplier sup) {
         btnSearchByID1 = new javax.swing.JButton();
         scrollCustomers = new javax.swing.JScrollPane();
         tblCustomers = new javax.swing.JTable();
+        btnUpdateInto1 = new javax.swing.JButton();
         suppliersTab = new javax.swing.JPanel();
         btnAddSupplier = new javax.swing.JButton();
         btnRemoveByID2 = new javax.swing.JButton();
@@ -141,6 +143,7 @@ private String formatSupplier(Supplier sup) {
         scrollSuppliers = new javax.swing.JScrollPane();
         tblSuppliers = new javax.swing.JTable();
         btnAddProduct = new javax.swing.JButton();
+        btnUpdateInfo2 = new javax.swing.JButton();
 
         jLabel1.setFont(new java.awt.Font("Inter", 0, 18)); // NOI18N
         jLabel1.setText("People");
@@ -181,14 +184,18 @@ private String formatSupplier(Supplier sup) {
         btnSearchByID.setText("Search By ID");
         btnSearchByID.addActionListener(this::btnSearchByIDActionPerformed);
 
+        BtnUpdateInfo.setText("Update Info");
+        BtnUpdateInfo.addActionListener(this::BtnUpdateInfoActionPerformed);
+
         javax.swing.GroupLayout staffTabLayout = new javax.swing.GroupLayout(staffTab);
         staffTab.setLayout(staffTabLayout);
         staffTabLayout.setHorizontalGroup(
             staffTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(scrollStaff, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffTabLayout.createSequentialGroup()
+            .addGroup(staffTabLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(staffTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(BtnUpdateInfo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffTabLayout.createSequentialGroup()
                         .addComponent(btnSearchByName, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -217,7 +224,9 @@ private String formatSupplier(Supplier sup) {
                 .addGroup(staffTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnSearchByName)
                     .addComponent(btnSearchByID))
-                .addContainerGap(49, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(BtnUpdateInfo)
+                .addContainerGap(24, Short.MAX_VALUE))
         );
 
         peopleTabs.addTab("Staff", staffTab);
@@ -258,13 +267,18 @@ private String formatSupplier(Supplier sup) {
         });
         scrollCustomers.setViewportView(tblCustomers);
 
+        btnUpdateInto1.setText("Update Info");
+        btnUpdateInto1.addActionListener(this::btnUpdateInto1ActionPerformed);
+
         javax.swing.GroupLayout customerTabLayout = new javax.swing.GroupLayout(customerTab);
         customerTab.setLayout(customerTabLayout);
         customerTabLayout.setHorizontalGroup(
             customerTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(scrollCustomers, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
             .addGroup(customerTabLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(customerTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnUpdateInto1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(customerTabLayout.createSequentialGroup()
                         .addComponent(btnAddCustomer)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -277,7 +291,6 @@ private String formatSupplier(Supplier sup) {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnSearchByID1, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
-            .addComponent(scrollCustomers, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
         );
         customerTabLayout.setVerticalGroup(
             customerTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -294,7 +307,9 @@ private String formatSupplier(Supplier sup) {
                 .addGroup(customerTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnSearchByName1)
                     .addComponent(btnSearchByID1))
-                .addContainerGap(49, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnUpdateInto1)
+                .addContainerGap(24, Short.MAX_VALUE))
         );
 
         peopleTabs.addTab("Customers", customerTab);
@@ -338,6 +353,9 @@ private String formatSupplier(Supplier sup) {
         btnAddProduct.setText("Add Product");
         btnAddProduct.addActionListener(this::btnAddProductActionPerformed);
 
+        btnUpdateInfo2.setText("Update Info");
+        btnUpdateInfo2.addActionListener(this::btnUpdateInfo2ActionPerformed);
+
         javax.swing.GroupLayout suppliersTabLayout = new javax.swing.GroupLayout(suppliersTab);
         suppliersTab.setLayout(suppliersTabLayout);
         suppliersTabLayout.setHorizontalGroup(
@@ -357,14 +375,15 @@ private String formatSupplier(Supplier sup) {
                     .addGroup(suppliersTabLayout.createSequentialGroup()
                         .addComponent(btnSearchByName2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnSearchByID2, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(btnSearchByID2, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnUpdateInfo2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
         suppliersTabLayout.setVerticalGroup(
             suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(suppliersTabLayout.createSequentialGroup()
-                .addComponent(scrollSuppliers, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 7, Short.MAX_VALUE)
+                .addComponent(scrollSuppliers, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnRemoveByName2)
                     .addComponent(btnRemoveByID2)
@@ -377,7 +396,9 @@ private String formatSupplier(Supplier sup) {
                     .addComponent(btnSearchByID2))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnAddProduct)
-                .addGap(19, 19, 19))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnUpdateInfo2)
+                .addContainerGap())
         );
 
         peopleTabs.addTab("Suppliers", suppliersTab);
@@ -865,6 +886,185 @@ private String formatSupplier(Supplier sup) {
         javax.swing.JOptionPane.showMessageDialog(this, prodName.trim() + " added to " + sup.getName() + ".");
     }//GEN-LAST:event_btnAddProductActionPerformed
 
+    private void BtnUpdateInfoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnUpdateInfoActionPerformed
+        String idInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Staff ID to update:");
+        if (idInput == null) return;
+
+        int id;
+        try {
+            id = Integer.parseInt(idInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "ID must be a number.");
+            return;
+        }
+
+        Person p = personCatalogue.searchForPersonByID(id);
+        if (!(p instanceof Staff s)) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Staff member not found.");
+            return;
+        }
+
+        String[] options = {"Name", "Phone Number", "Job Title", "Password", "Admin Access"};
+        String choice = (String) javax.swing.JOptionPane.showInputDialog(
+                this,
+                "Select field to update for " + s.getName() + ":",
+                "Update Staff",
+                javax.swing.JOptionPane.QUESTION_MESSAGE,
+                null,
+                options,
+                options[0]
+        );
+        if (choice == null) return;
+
+        switch (choice) {
+            case "Name" -> {
+                String newName = javax.swing.JOptionPane.showInputDialog(this, "Enter new Name:", s.getName());
+                if (newName == null || newName.isBlank()) return;
+                s.setName(newName.trim());
+            }
+            case "Phone Number" -> {
+                String newPhone = javax.swing.JOptionPane.showInputDialog(this, "Enter new Phone Number:", s.getPhoneNumber());
+                if (newPhone == null) return;
+                s.setPhoneNumber(newPhone.trim());
+            }
+            case "Job Title" -> {
+                String newJob = javax.swing.JOptionPane.showInputDialog(this, "Enter new Job Title:", s.getJobTitle());
+                if (newJob == null || newJob.isBlank()) return;
+                s.setJobTitle(newJob.trim());
+            }
+            case "Password" -> {
+                String newPass = javax.swing.JOptionPane.showInputDialog(this, "Enter new Password:");
+                if (newPass == null || newPass.isBlank()) return;
+                s.setPassword(newPass.trim());
+            }
+        case "Admin Access" -> {
+                Boolean[] adminOptions = {Boolean.TRUE, Boolean.FALSE};
+                Boolean choiceAdmin = (Boolean) javax.swing.JOptionPane.showInputDialog(
+                        this,
+                        "Set Admin Access (isAdmin) for " + s.getName() + ":",
+                        "Admin Access",
+                        javax.swing.JOptionPane.QUESTION_MESSAGE,
+                        null,
+                        adminOptions,
+                        s.isAdmin()
+                );
+                if (choiceAdmin == null) return;
+                if (choiceAdmin) {
+                    s.addAdminStatus(true);
+                } else {
+                    s.removeAdminStatus();
+                }
+    }
+}
+
+refreshTables();
+javax.swing.JOptionPane.showMessageDialog(this, "Staff record updated.");
+    }//GEN-LAST:event_BtnUpdateInfoActionPerformed
+
+    private void btnUpdateInto1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateInto1ActionPerformed
+        String idInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Customer ID to update:");
+        if (idInput == null) return;
+
+        int id;
+        try {
+            id = Integer.parseInt(idInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "ID must be a number.");
+            return;
+        }
+
+        Person p = personCatalogue.searchForPersonByID(id);
+        if (!(p instanceof Customer c)) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Customer not found.");
+            return;
+        }
+
+        String[] options = {"Name", "Phone Number", "Address"};
+        String choice = (String) javax.swing.JOptionPane.showInputDialog(
+                this,
+                "Select field to update for " + c.getName() + ":",
+                "Update Customer",
+                javax.swing.JOptionPane.QUESTION_MESSAGE,
+                null,
+                options,
+                options[0]
+        );
+        if (choice == null) return;
+
+        switch (choice) {
+            case "Name" -> {
+                String newName = javax.swing.JOptionPane.showInputDialog(this, "Enter new Name:", c.getName());
+                if (newName == null || newName.isBlank()) return;
+                c.setName(newName.trim());
+            }
+            case "Phone Number" -> {
+                String newPhone = javax.swing.JOptionPane.showInputDialog(this, "Enter new Phone Number:", c.getPhoneNumber());
+                if (newPhone == null) return;
+                c.setPhoneNumber(newPhone.trim());
+            }
+            case "Address" -> {
+                String newAddress = javax.swing.JOptionPane.showInputDialog(this, "Enter new Address:", c.getAddress());
+                if (newAddress == null || newAddress.isBlank()) return;
+                c.setAddress(newAddress.trim());
+            }
+        }
+
+        refreshTables();
+        javax.swing.JOptionPane.showMessageDialog(this, "Customer record updated.");
+    }//GEN-LAST:event_btnUpdateInto1ActionPerformed
+
+    private void btnUpdateInfo2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateInfo2ActionPerformed
+        String idInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Supplier ID to update:");
+        if (idInput == null) return;
+
+        int id;
+        try {
+            id = Integer.parseInt(idInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "ID must be a number.");
+            return;
+        }
+
+        Person p = personCatalogue.searchForPersonByID(id);
+        if (!(p instanceof Supplier sup)) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Supplier not found.");
+            return;
+        }
+
+        String[] options = {"Name", "Phone Number", "Address"};
+        String choice = (String) javax.swing.JOptionPane.showInputDialog(
+                this,
+                "Select field to update for " + sup.getName() + ":",
+                "Update Supplier",
+                javax.swing.JOptionPane.QUESTION_MESSAGE,
+                null,
+                options,
+                options[0]
+        );
+        if (choice == null) return;
+
+        switch (choice) {
+            case "Name" -> {
+                String newName = javax.swing.JOptionPane.showInputDialog(this, "Enter new Name:", sup.getName());
+                if (newName == null || newName.isBlank()) return;
+                sup.setName(newName.trim());
+            }
+            case "Phone Number" -> {
+                String newPhone = javax.swing.JOptionPane.showInputDialog(this, "Enter new Phone Number:", sup.getPhoneNumber());
+                if (newPhone == null) return;
+                sup.setPhoneNumber(newPhone.trim());
+            }
+            case "Address" -> {
+                String newAddress = javax.swing.JOptionPane.showInputDialog(this, "Enter new Address:", sup.getAddress());
+                if (newAddress == null || newAddress.isBlank()) return;
+                sup.setAddress(newAddress.trim());
+            }
+        }
+
+        refreshTables();
+        javax.swing.JOptionPane.showMessageDialog(this, "Supplier record updated.");
+    }//GEN-LAST:event_btnUpdateInfo2ActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -891,6 +1091,7 @@ private String formatSupplier(Supplier sup) {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton BtnUpdateInfo;
     private javax.swing.JButton btnAddCustomer;
     private javax.swing.JButton btnAddProduct;
     private javax.swing.JButton btnAddStaff;
@@ -910,6 +1111,8 @@ private String formatSupplier(Supplier sup) {
     private javax.swing.JButton btnSearchByName;
     private javax.swing.JButton btnSearchByName1;
     private javax.swing.JButton btnSearchByName2;
+    private javax.swing.JButton btnUpdateInfo2;
+    private javax.swing.JButton btnUpdateInto1;
     private javax.swing.JPanel customerTab;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JTabbedPane peopleTabs;
