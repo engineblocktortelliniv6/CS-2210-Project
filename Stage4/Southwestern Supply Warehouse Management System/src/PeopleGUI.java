@@ -82,13 +82,25 @@ public class PeopleGUI extends javax.swing.JFrame {
          + "Address: " + c.getAddress();
 }
    
-   private String formatSupplier(Supplier sup) {
-    int productCount = (sup.getProducts() != null) ? sup.getProducts().getCatalogue().size() : 0;
-    return "Name: " + sup.getName() + "\n"
-         + "ID: " + sup.getPersonId() + "\n"
-         + "Phone: " + sup.getPhoneNumber() + "\n"
-         + "Address: " + sup.getAddress() + "\n"
-         + "Products Supplied: " + productCount;
+private String formatSupplier(Supplier sup) {
+    StringBuilder sb = new StringBuilder();
+    sb.append("Name: ").append(sup.getName()).append("\n")
+      .append("ID: ").append(sup.getPersonId()).append("\n")
+      .append("Phone: ").append(sup.getPhoneNumber()).append("\n")
+      .append("Address: ").append(sup.getAddress()).append("\n")
+      .append("Products Supplied:\n");
+
+    if (sup.getProducts() == null || sup.getProducts().size() == 0) {
+        sb.append("  None");
+    } else {
+        for (Product prod : sup.getProducts().getCatalogue()) {
+            sb.append("  - ").append(prod.getName())
+              .append(" (ID: ").append(prod.getProductID())
+              .append(", $").append(String.format("%.2f", prod.getPrice())).append(")\n");
+        }
+        sb.setLength(sb.length() - 1); // trim trailing newline
+    }
+    return sb.toString();
 }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -128,6 +140,7 @@ public class PeopleGUI extends javax.swing.JFrame {
         btnSearchByID2 = new javax.swing.JButton();
         scrollSuppliers = new javax.swing.JScrollPane();
         tblSuppliers = new javax.swing.JTable();
+        btnAddProduct = new javax.swing.JButton();
 
         jLabel1.setFont(new java.awt.Font("Inter", 0, 18)); // NOI18N
         jLabel1.setText("People");
@@ -322,13 +335,18 @@ public class PeopleGUI extends javax.swing.JFrame {
         });
         scrollSuppliers.setViewportView(tblSuppliers);
 
+        btnAddProduct.setText("Add Product");
+        btnAddProduct.addActionListener(this::btnAddProductActionPerformed);
+
         javax.swing.GroupLayout suppliersTabLayout = new javax.swing.GroupLayout(suppliersTab);
         suppliersTab.setLayout(suppliersTabLayout);
         suppliersTabLayout.setHorizontalGroup(
             suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(scrollSuppliers, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)
             .addGroup(suppliersTabLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnAddProduct, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(suppliersTabLayout.createSequentialGroup()
                         .addComponent(btnAddSupplier)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -341,7 +359,6 @@ public class PeopleGUI extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnSearchByID2, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
-            .addComponent(scrollSuppliers, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)
         );
         suppliersTabLayout.setVerticalGroup(
             suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -358,7 +375,9 @@ public class PeopleGUI extends javax.swing.JFrame {
                 .addGroup(suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnSearchByName2)
                     .addComponent(btnSearchByID2))
-                .addGap(48, 48, 48))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnAddProduct)
+                .addGap(19, 19, 19))
         );
 
         peopleTabs.addTab("Suppliers", suppliersTab);
@@ -794,6 +813,58 @@ public class PeopleGUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnSearchByID2ActionPerformed
 
+    private void btnAddProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddProductActionPerformed
+        String supIdInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Supplier ID:");
+        if (supIdInput == null) return;
+
+        int supId;
+        try {
+            supId = Integer.parseInt(supIdInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Supplier ID must be a number.");
+            return;
+        }
+
+        Person p = personCatalogue.searchForPersonByID(supId);
+        if (!(p instanceof Supplier sup)) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Supplier not found.");
+            return;
+        }
+
+        String prodName = javax.swing.JOptionPane.showInputDialog(this, "Enter Product Name:");
+        if (prodName == null || prodName.isBlank()) return;
+
+        String prodIdInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Product ID:");
+        if (prodIdInput == null) return;
+
+        int prodId;
+        try {
+            prodId = Integer.parseInt(prodIdInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Product ID must be a number.");
+            return;
+        }
+
+        if (sup.getProducts().searchForProductByID(prodId) != null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "This supplier already has a product with that ID.");
+            return;
+        }
+
+        String priceInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Product Price:");
+        if (priceInput == null) return;
+
+        double price;
+        try {
+            price = Double.parseDouble(priceInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Price must be a valid number.");
+            return;
+        }
+
+        sup.addProduct(new Product(prodName.trim(), price, prodId));
+        javax.swing.JOptionPane.showMessageDialog(this, prodName.trim() + " added to " + sup.getName() + ".");
+    }//GEN-LAST:event_btnAddProductActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -821,6 +892,7 @@ public class PeopleGUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddCustomer;
+    private javax.swing.JButton btnAddProduct;
     private javax.swing.JButton btnAddStaff;
     private javax.swing.JButton btnAddSupplier;
     private javax.swing.JButton btnPrintCustomer;
