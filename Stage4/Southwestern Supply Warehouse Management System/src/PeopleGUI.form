@@ -74,11 +74,9 @@
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="1" attributes="0">
-                              <Component id="btnSearchByName" min="-2" pref="139" max="-2" attributes="0"/>
+                              <Component id="btnSearchByName" min="-2" pref="192" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="btnSearchByID" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace max="-2" attributes="0"/>
-                              <Component id="searchBox" min="-2" pref="128" max="-2" attributes="0"/>
+                              <Component id="btnSearchByID" min="-2" pref="190" max="-2" attributes="0"/>
                           </Group>
                           <Component id="btnPrintStaff" alignment="1" max="32767" attributes="0"/>
                           <Group type="102" alignment="1" attributes="0">
@@ -107,7 +105,6 @@
                       <Component id="btnPrintStaff" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="searchBox" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="btnSearchByName" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="btnSearchByID" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
@@ -140,6 +137,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Add Staff"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAddStaffActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnRemoveByID">
               <Properties>
@@ -153,23 +153,33 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Remove By Name"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRemoveByNameActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnPrintStaff">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Print Staff Report"/>
               </Properties>
-            </Component>
-            <Component class="javax.swing.JTextField" name="searchBox">
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnPrintStaffActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnSearchByName">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Search By Name"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSearchByNameActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnSearchByID">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Search By ID"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSearchByIDActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>
@@ -197,11 +207,9 @@
                           </Group>
                           <Component id="btnPrintCustomer" alignment="1" max="32767" attributes="0"/>
                           <Group type="102" alignment="0" attributes="0">
-                              <Component id="btnSearchByName1" min="-2" max="-2" attributes="0"/>
+                              <Component id="btnSearchByName1" max="32767" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="btnSearchByID1" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace max="-2" attributes="0"/>
-                              <Component id="searchBox1" max="32767" attributes="0"/>
+                              <Component id="btnSearchByID1" min="-2" pref="188" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
@@ -225,7 +233,6 @@
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="btnSearchByName1" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="btnSearchByID1" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="searchBox1" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace pref="49" max="32767" attributes="0"/>
                   </Group>
@@ -253,6 +260,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Remove By Name"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRemoveByName1ActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnPrintCustomer">
               <Properties>
@@ -266,13 +276,17 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Search By Name"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSearchByName1ActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnSearchByID1">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Search By ID"/>
               </Properties>
-            </Component>
-            <Component class="javax.swing.JTextField" name="searchBox1">
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSearchByID1ActionPerformed"/>
+              </Events>
             </Component>
             <Container class="javax.swing.JScrollPane" name="scrollCustomers">
 
@@ -318,11 +332,9 @@
                           </Group>
                           <Component id="btnPrintSupplier" alignment="0" max="32767" attributes="0"/>
                           <Group type="102" alignment="0" attributes="0">
-                              <Component id="btnSearchByName2" min="-2" max="-2" attributes="0"/>
+                              <Component id="btnSearchByName2" max="32767" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="btnSearchByID2" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace max="-2" attributes="0"/>
-                              <Component id="searchBox2" max="32767" attributes="0"/>
+                              <Component id="btnSearchByID2" min="-2" pref="190" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
@@ -346,7 +358,6 @@
                       <Group type="103" groupAlignment="3" attributes="0">
                           <Component id="btnSearchByName2" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="btnSearchByID2" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="searchBox2" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="-2" pref="48" max="-2" attributes="0"/>
                   </Group>
@@ -374,23 +385,33 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Remove By Name"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRemoveByName2ActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnPrintSupplier">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Print Supplier Report"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnPrintSupplierActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnSearchByName2">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Search By Name"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSearchByName2ActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnSearchByID2">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Search By ID"/>
               </Properties>
-            </Component>
-            <Component class="javax.swing.JTextField" name="searchBox2">
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSearchByID2ActionPerformed"/>
+              </Events>
             </Component>
             <Container class="javax.swing.JScrollPane" name="scrollSuppliers">
 
