@@ -67,7 +67,41 @@ public class PeopleGUI extends javax.swing.JFrame {
         }
     }
     }
+   private String formatStaff(Staff s) {
+    return "Name: " + s.getName() + "\n"
+         + "ID: " + s.getPersonId() + "\n"
+         + "Phone: " + s.getPhoneNumber() + "\n"
+         + "Job Title: " + s.getJobTitle() + "\n"
+         + "Admin Access: " + (s.isAdmin() ? "Yes" : "No");
+}
+   
+   private String formatCustomer(Customer c) {
+    return "Name: " + c.getName() + "\n"
+         + "ID: " + c.getPersonId() + "\n"
+         + "Phone: " + c.getPhoneNumber() + "\n"
+         + "Address: " + c.getAddress();
+}
+   
+private String formatSupplier(Supplier sup) {
+    StringBuilder sb = new StringBuilder();
+    sb.append("Name: ").append(sup.getName()).append("\n")
+      .append("ID: ").append(sup.getPersonId()).append("\n")
+      .append("Phone: ").append(sup.getPhoneNumber()).append("\n")
+      .append("Address: ").append(sup.getAddress()).append("\n")
+      .append("Products Supplied:\n");
 
+    if (sup.getProducts() == null || sup.getProducts().size() == 0) {
+        sb.append("  None");
+    } else {
+        for (Product prod : sup.getProducts().getCatalogue()) {
+            sb.append("  - ").append(prod.getName())
+              .append(" (ID: ").append(prod.getProductID())
+              .append(", $").append(String.format("%.2f", prod.getPrice())).append(")\n");
+        }
+        sb.setLength(sb.length() - 1); // trim trailing newline
+    }
+    return sb.toString();
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -86,7 +120,6 @@ public class PeopleGUI extends javax.swing.JFrame {
         btnRemoveByID = new javax.swing.JButton();
         btnRemoveByName = new javax.swing.JButton();
         btnPrintStaff = new javax.swing.JButton();
-        searchBox = new javax.swing.JTextField();
         btnSearchByName = new javax.swing.JButton();
         btnSearchByID = new javax.swing.JButton();
         customerTab = new javax.swing.JPanel();
@@ -96,7 +129,6 @@ public class PeopleGUI extends javax.swing.JFrame {
         btnPrintCustomer = new javax.swing.JButton();
         btnSearchByName1 = new javax.swing.JButton();
         btnSearchByID1 = new javax.swing.JButton();
-        searchBox1 = new javax.swing.JTextField();
         scrollCustomers = new javax.swing.JScrollPane();
         tblCustomers = new javax.swing.JTable();
         suppliersTab = new javax.swing.JPanel();
@@ -106,9 +138,9 @@ public class PeopleGUI extends javax.swing.JFrame {
         btnPrintSupplier = new javax.swing.JButton();
         btnSearchByName2 = new javax.swing.JButton();
         btnSearchByID2 = new javax.swing.JButton();
-        searchBox2 = new javax.swing.JTextField();
         scrollSuppliers = new javax.swing.JScrollPane();
         tblSuppliers = new javax.swing.JTable();
+        btnAddProduct = new javax.swing.JButton();
 
         jLabel1.setFont(new java.awt.Font("Inter", 0, 18)); // NOI18N
         jLabel1.setText("People");
@@ -132,17 +164,22 @@ public class PeopleGUI extends javax.swing.JFrame {
         scrollStaff.setViewportView(tblStaff);
 
         btnAddStaff.setText("Add Staff");
+        btnAddStaff.addActionListener(this::btnAddStaffActionPerformed);
 
         btnRemoveByID.setText("Remove By ID");
         btnRemoveByID.addActionListener(this::btnRemoveByIDActionPerformed);
 
         btnRemoveByName.setText("Remove By Name");
+        btnRemoveByName.addActionListener(this::btnRemoveByNameActionPerformed);
 
         btnPrintStaff.setText("Print Staff Report");
+        btnPrintStaff.addActionListener(this::btnPrintStaffActionPerformed);
 
         btnSearchByName.setText("Search By Name");
+        btnSearchByName.addActionListener(this::btnSearchByNameActionPerformed);
 
         btnSearchByID.setText("Search By ID");
+        btnSearchByID.addActionListener(this::btnSearchByIDActionPerformed);
 
         javax.swing.GroupLayout staffTabLayout = new javax.swing.GroupLayout(staffTab);
         staffTab.setLayout(staffTabLayout);
@@ -153,14 +190,12 @@ public class PeopleGUI extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(staffTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffTabLayout.createSequentialGroup()
-                        .addComponent(btnSearchByName, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnSearchByName, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnSearchByID)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(searchBox))
+                        .addComponent(btnSearchByID, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(btnPrintStaff, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, staffTabLayout.createSequentialGroup()
-                        .addComponent(btnAddStaff, javax.swing.GroupLayout.DEFAULT_SIZE, 120, Short.MAX_VALUE)
+                        .addComponent(btnAddStaff, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnRemoveByID)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -180,7 +215,6 @@ public class PeopleGUI extends javax.swing.JFrame {
                 .addComponent(btnPrintStaff)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(staffTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(searchBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnSearchByName)
                     .addComponent(btnSearchByID))
                 .addContainerGap(49, Short.MAX_VALUE))
@@ -195,13 +229,16 @@ public class PeopleGUI extends javax.swing.JFrame {
         btnRemoveByID1.addActionListener(this::btnRemoveByID1ActionPerformed);
 
         btnRemoveByName1.setText("Remove By Name");
+        btnRemoveByName1.addActionListener(this::btnRemoveByName1ActionPerformed);
 
         btnPrintCustomer.setText("Print Customer Report");
         btnPrintCustomer.addActionListener(this::btnPrintCustomerActionPerformed);
 
         btnSearchByName1.setText("Search By Name");
+        btnSearchByName1.addActionListener(this::btnSearchByName1ActionPerformed);
 
         btnSearchByID1.setText("Search By ID");
+        btnSearchByID1.addActionListener(this::btnSearchByID1ActionPerformed);
 
         tblCustomers.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -236,11 +273,9 @@ public class PeopleGUI extends javax.swing.JFrame {
                         .addComponent(btnRemoveByName1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addComponent(btnPrintCustomer, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(customerTabLayout.createSequentialGroup()
-                        .addComponent(btnSearchByName1)
+                        .addComponent(btnSearchByName1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnSearchByID1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(searchBox1)))
+                        .addComponent(btnSearchByID1, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
             .addComponent(scrollCustomers, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
         );
@@ -258,8 +293,7 @@ public class PeopleGUI extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(customerTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnSearchByName1)
-                    .addComponent(btnSearchByID1)
-                    .addComponent(searchBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnSearchByID1))
                 .addContainerGap(49, Short.MAX_VALUE))
         );
 
@@ -272,12 +306,16 @@ public class PeopleGUI extends javax.swing.JFrame {
         btnRemoveByID2.addActionListener(this::btnRemoveByID2ActionPerformed);
 
         btnRemoveByName2.setText("Remove By Name");
+        btnRemoveByName2.addActionListener(this::btnRemoveByName2ActionPerformed);
 
         btnPrintSupplier.setText("Print Supplier Report");
+        btnPrintSupplier.addActionListener(this::btnPrintSupplierActionPerformed);
 
         btnSearchByName2.setText("Search By Name");
+        btnSearchByName2.addActionListener(this::btnSearchByName2ActionPerformed);
 
         btnSearchByID2.setText("Search By ID");
+        btnSearchByID2.addActionListener(this::btnSearchByID2ActionPerformed);
 
         tblSuppliers.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -297,13 +335,18 @@ public class PeopleGUI extends javax.swing.JFrame {
         });
         scrollSuppliers.setViewportView(tblSuppliers);
 
+        btnAddProduct.setText("Add Product");
+        btnAddProduct.addActionListener(this::btnAddProductActionPerformed);
+
         javax.swing.GroupLayout suppliersTabLayout = new javax.swing.GroupLayout(suppliersTab);
         suppliersTab.setLayout(suppliersTabLayout);
         suppliersTabLayout.setHorizontalGroup(
             suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(scrollSuppliers, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)
             .addGroup(suppliersTabLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnAddProduct, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(suppliersTabLayout.createSequentialGroup()
                         .addComponent(btnAddSupplier)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -312,13 +355,10 @@ public class PeopleGUI extends javax.swing.JFrame {
                         .addComponent(btnRemoveByName2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addComponent(btnPrintSupplier, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(suppliersTabLayout.createSequentialGroup()
-                        .addComponent(btnSearchByName2)
+                        .addComponent(btnSearchByName2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnSearchByID2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(searchBox2)))
+                        .addComponent(btnSearchByID2, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
-            .addComponent(scrollSuppliers, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)
         );
         suppliersTabLayout.setVerticalGroup(
             suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -334,9 +374,10 @@ public class PeopleGUI extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(suppliersTabLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnSearchByName2)
-                    .addComponent(btnSearchByID2)
-                    .addComponent(searchBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(48, 48, 48))
+                    .addComponent(btnSearchByID2))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnAddProduct)
+                .addGap(19, 19, 19))
         );
 
         peopleTabs.addTab("Suppliers", suppliersTab);
@@ -368,28 +409,461 @@ public class PeopleGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnRemoveByIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveByIDActionPerformed
-        // TODO add your handling code here:
+        String idInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Staff ID to remove:");
+        if (idInput == null) return;
+
+        int id;
+        try {
+            id = Integer.parseInt(idInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "ID must be a number.");
+            return;
+        }
+
+        Person p = personCatalogue.searchForPersonByID(id);
+        if (p instanceof Staff) {
+            personCatalogue.removePersonByID(id);
+            refreshTables();
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, "Staff member not found.");
+        }
     }//GEN-LAST:event_btnRemoveByIDActionPerformed
 
     private void btnRemoveByID1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveByID1ActionPerformed
-        // TODO add your handling code here:
+        String idInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Customer ID to remove:");
+        if (idInput == null) return;
+
+        int id;
+        try {
+            id = Integer.parseInt(idInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "ID must be a number.");
+            return;
+        }
+
+        Person p = personCatalogue.searchForPersonByID(id);
+        if (p instanceof Customer) {
+            personCatalogue.removePersonByID(id);
+            refreshTables();
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, "Customer not found.");
+        }
     }//GEN-LAST:event_btnRemoveByID1ActionPerformed
 
     private void btnAddCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddCustomerActionPerformed
-        // TODO add your handling code here:
+        String name = javax.swing.JOptionPane.showInputDialog(this, "Enter Customer Name:");
+        if (name == null || name.isBlank()) return;
+
+        String idInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Customer ID:");
+        if (idInput == null) return;
+
+        int id;
+        try {
+            id = Integer.parseInt(idInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "ID must be a number.");
+            return;
+        }
+
+        if (personCatalogue.searchForPersonByID(id) != null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "ID already exists.");
+            return;
+        }
+
+        String phone = javax.swing.JOptionPane.showInputDialog(this, "Enter Phone Number:");
+        if (phone == null) return;
+
+        String address = javax.swing.JOptionPane.showInputDialog(this, "Enter Address:");
+        if (address == null) return;
+
+        personCatalogue.addPerson(new Customer(name.trim(), id, phone.trim(), address.trim()));
+        refreshTables();
     }//GEN-LAST:event_btnAddCustomerActionPerformed
 
     private void btnAddSupplierActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddSupplierActionPerformed
-        // TODO add your handling code here:
+        String name = javax.swing.JOptionPane.showInputDialog(this, "Enter Supplier Name:");
+        if (name == null || name.isBlank()) return;
+
+        String idInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Supplier ID:");
+        if (idInput == null) return;
+
+        int id;
+        try {
+            id = Integer.parseInt(idInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "ID must be a number.");
+            return;
+        }
+
+        if (personCatalogue.searchForPersonByID(id) != null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "ID already exists.");
+            return;
+        }
+
+        String phone = javax.swing.JOptionPane.showInputDialog(this, "Enter Phone Number:");
+        if (phone == null) return;
+
+        String address = javax.swing.JOptionPane.showInputDialog(this, "Enter Address:");
+        if (address == null) return;
+
+        personCatalogue.addPerson(new Supplier(name.trim(), id, phone.trim(), address.trim(), null));
+        refreshTables();
     }//GEN-LAST:event_btnAddSupplierActionPerformed
 
     private void btnRemoveByID2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveByID2ActionPerformed
-        // TODO add your handling code here:
+        String idInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Supplier ID to remove:");
+        if (idInput == null) return;
+
+        int id;
+        try {
+            id = Integer.parseInt(idInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "ID must be a number.");
+            return;
+        }
+
+        Person p = personCatalogue.searchForPersonByID(id);
+        if (p instanceof Supplier) {
+            personCatalogue.removePersonByID(id);
+            refreshTables();
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, "Supplier not found.");
+        }
     }//GEN-LAST:event_btnRemoveByID2ActionPerformed
 
     private void btnPrintCustomerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrintCustomerActionPerformed
-        // TODO add your handling code here:
+        StringBuilder report = new StringBuilder("=== CUSTOMER REPORT ===\n\n");
+        int count = 0;
+
+        for (Person p : personCatalogue.getCatalogue()) {
+            if (p instanceof Customer c) {
+                count++;
+                report.append(formatCustomer(c)).append("\n")
+                      .append("-----------------------------\n");
+            }
+        }
+
+        if (count == 0) {
+            report.append("No customers found.");
+        } else {
+            report.append("Total Customers: ").append(count);
+        }
+
+        javax.swing.JOptionPane.showMessageDialog(this, report.toString(), "Customer Report", javax.swing.JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_btnPrintCustomerActionPerformed
+
+    private void btnAddStaffActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddStaffActionPerformed
+        String name = javax.swing.JOptionPane.showInputDialog(this, "Enter Staff Name:");
+        if (name == null || name.isBlank()) return;
+
+        String idInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Staff ID:");
+        if (idInput == null) return;
+
+        int id;
+        try {
+            id = Integer.parseInt(idInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "ID must be a number.");
+            return;
+        }
+
+        if (personCatalogue.searchForPersonByID(id) != null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "ID already exists.");
+            return;
+        }
+
+        String phone = javax.swing.JOptionPane.showInputDialog(this, "Enter Phone Number:");
+        if (phone == null) return;
+
+        String jobTitle = javax.swing.JOptionPane.showInputDialog(this, "Enter Job Title:");
+        if (jobTitle == null) return;
+
+        String password = javax.swing.JOptionPane.showInputDialog(this, "Enter Password:");
+        if (password == null) return;
+
+        int adminChoice = javax.swing.JOptionPane.showConfirmDialog(this, "Is this staff member an Admin?", "Admin", javax.swing.JOptionPane.YES_NO_OPTION);
+        boolean isAdmin = (adminChoice == javax.swing.JOptionPane.YES_OPTION);
+
+        personCatalogue.addPerson(new Staff(name.trim(), id, phone.trim(), jobTitle.trim(), isAdmin, password));
+        refreshTables();
+    }//GEN-LAST:event_btnAddStaffActionPerformed
+
+    private void btnRemoveByNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveByNameActionPerformed
+        String name = javax.swing.JOptionPane.showInputDialog(this, "Enter Staff Name to remove:");
+
+        Staff target = null;
+        for (Person p : personCatalogue.getCatalogue()) {
+            if (p instanceof Staff s && s.getName().trim().equalsIgnoreCase(name.trim())) {
+                target = s;
+                break;
+            }
+        }
+
+        if (target == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Staff member not found.");
+            return;
+        }
+
+        personCatalogue.removePersonByID(target.getPersonId());
+        refreshTables();
+    }//GEN-LAST:event_btnRemoveByNameActionPerformed
+
+    private void btnPrintStaffActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrintStaffActionPerformed
+        StringBuilder report = new StringBuilder("=== STAFF REPORT ===\n\n");
+        int count = 0;
+
+        for (Person p : personCatalogue.getCatalogue()) {
+            if (p instanceof Staff s) {
+                count++;
+                report.append("Name: ").append(s.getName()).append("\n")
+                      .append("ID: ").append(s.getPersonId()).append("\n")
+                      .append("Phone: ").append(s.getPhoneNumber()).append("\n")
+                      .append("Job Title: ").append(s.getJobTitle()).append("\n")
+                      .append("Admin Access: ").append(s.isAdmin() ? "Yes" : "No").append("\n")
+                      .append("-----------------------------\n");
+            }
+        }
+
+        if (count == 0) {
+            report.append("No staff members found.");
+        } else {
+            report.append("Total Staff: ").append(count);
+        }
+
+        javax.swing.JOptionPane.showMessageDialog(this, report.toString(), "Staff Report", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_btnPrintStaffActionPerformed
+
+    private void btnSearchByNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchByNameActionPerformed
+        String name = javax.swing.JOptionPane.showInputDialog(this, "Enter Staff Name to search:");
+        if (name == null || name.isBlank()) return;
+
+        Staff target = null;
+        for (Person p : personCatalogue.getCatalogue()) {
+            if (p instanceof Staff s && s.getName().trim().equalsIgnoreCase(name.trim())) {
+                target = s;
+                break;
+            }
+        }
+
+        if (target != null) {
+            javax.swing.JOptionPane.showMessageDialog(this, formatStaff(target), "Staff Found", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, "Staff member not found.");
+        }
+    }//GEN-LAST:event_btnSearchByNameActionPerformed
+
+    private void btnSearchByIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchByIDActionPerformed
+        String idInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Staff ID to search:");
+        if (idInput == null) return;
+
+        int id;
+        try {
+            id = Integer.parseInt(idInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "ID must be a number.");
+            return;
+        }
+
+        Person p = personCatalogue.searchForPersonByID(id);
+        if (p instanceof Staff s) {
+            javax.swing.JOptionPane.showMessageDialog(this, formatStaff(s), "Staff Found", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, "Staff member not found.");
+        }
+    }//GEN-LAST:event_btnSearchByIDActionPerformed
+
+    private void btnRemoveByName1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveByName1ActionPerformed
+        String name = javax.swing.JOptionPane.showInputDialog(this, "Enter Customer Name to remove:");
+        if (name == null || name.isBlank()) return;
+
+        Customer target = null;
+        for (Person p : personCatalogue.getCatalogue()) {
+            if (p instanceof Customer c && c.getName().trim().equalsIgnoreCase(name.trim())) {
+                target = c;
+                break;
+            }
+        }
+
+        if (target == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Customer not found.");
+            return;
+        }
+
+        personCatalogue.removePersonByID(target.getPersonId());
+        refreshTables();
+    }//GEN-LAST:event_btnRemoveByName1ActionPerformed
+
+    private void btnSearchByName1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchByName1ActionPerformed
+        String name = javax.swing.JOptionPane.showInputDialog(this, "Enter Customer Name to search:");
+        if (name == null || name.isBlank()) return;
+
+        Customer target = null;
+        for (Person p : personCatalogue.getCatalogue()) {
+            if (p instanceof Customer c && c.getName().trim().equalsIgnoreCase(name.trim())) {
+                target = c;
+                break;
+            }
+        }
+
+        if (target != null) {
+            javax.swing.JOptionPane.showMessageDialog(this, formatCustomer(target), "Customer Found", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, "Customer not found.");
+        }
+    }//GEN-LAST:event_btnSearchByName1ActionPerformed
+
+    private void btnSearchByID1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchByID1ActionPerformed
+        String idInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Customer ID to search:");
+        if (idInput == null) return;
+
+        int id;
+        try {
+            id = Integer.parseInt(idInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "ID must be a number.");
+            return;
+        }
+
+        Person p = personCatalogue.searchForPersonByID(id);
+        if (p instanceof Customer c) {
+            javax.swing.JOptionPane.showMessageDialog(this, formatCustomer(c), "Customer Found", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, "Customer not found.");
+        }
+    }//GEN-LAST:event_btnSearchByID1ActionPerformed
+
+    private void btnRemoveByName2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveByName2ActionPerformed
+        String name = javax.swing.JOptionPane.showInputDialog(this, "Enter Supplier Name to remove:");
+        if (name == null || name.isBlank()) return;
+
+        Supplier target = null;
+        for (Person p : personCatalogue.getCatalogue()) {
+            if (p instanceof Supplier sup && sup.getName().trim().equalsIgnoreCase(name.trim())) {
+                target = sup;
+                break;
+            }
+        }
+
+        if (target == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Supplier not found.");
+            return;
+        }
+
+        personCatalogue.removePersonByID(target.getPersonId());
+        refreshTables();
+    }//GEN-LAST:event_btnRemoveByName2ActionPerformed
+
+    private void btnPrintSupplierActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrintSupplierActionPerformed
+        StringBuilder report = new StringBuilder("=== SUPPLIER REPORT ===\n\n");
+        int count = 0;
+
+        for (Person p : personCatalogue.getCatalogue()) {
+            if (p instanceof Supplier sup) {
+                count++;
+                report.append(formatSupplier(sup)).append("\n")
+                      .append("-----------------------------\n");
+            }
+        }
+
+        if (count == 0) {
+            report.append("No suppliers found.");
+        } else {
+            report.append("Total Suppliers: ").append(count);
+        }
+
+        javax.swing.JOptionPane.showMessageDialog(this, report.toString(), "Supplier Report", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_btnPrintSupplierActionPerformed
+
+    private void btnSearchByName2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchByName2ActionPerformed
+        String name = javax.swing.JOptionPane.showInputDialog(this, "Enter Supplier Name to search:");
+        if (name == null || name.isBlank()) return;
+
+        Supplier target = null;
+        for (Person p : personCatalogue.getCatalogue()) {
+            if (p instanceof Supplier sup && sup.getName().trim().equalsIgnoreCase(name.trim())) {
+                target = sup;
+                break;
+            }
+        }
+
+        if (target != null) {
+            javax.swing.JOptionPane.showMessageDialog(this, formatSupplier(target), "Supplier Found", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, "Supplier not found.");
+        }
+    }//GEN-LAST:event_btnSearchByName2ActionPerformed
+
+    private void btnSearchByID2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchByID2ActionPerformed
+        String idInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Supplier ID to search:");
+        if (idInput == null) return;
+
+        int id;
+        try {
+            id = Integer.parseInt(idInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "ID must be a number.");
+            return;
+        }
+
+        Person p = personCatalogue.searchForPersonByID(id);
+        if (p instanceof Supplier sup) {
+            javax.swing.JOptionPane.showMessageDialog(this, formatSupplier(sup), "Supplier Found", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, "Supplier not found.");
+        }
+    }//GEN-LAST:event_btnSearchByID2ActionPerformed
+
+    private void btnAddProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddProductActionPerformed
+        String supIdInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Supplier ID:");
+        if (supIdInput == null) return;
+
+        int supId;
+        try {
+            supId = Integer.parseInt(supIdInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Supplier ID must be a number.");
+            return;
+        }
+
+        Person p = personCatalogue.searchForPersonByID(supId);
+        if (!(p instanceof Supplier sup)) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Supplier not found.");
+            return;
+        }
+
+        String prodName = javax.swing.JOptionPane.showInputDialog(this, "Enter Product Name:");
+        if (prodName == null || prodName.isBlank()) return;
+
+        String prodIdInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Product ID:");
+        if (prodIdInput == null) return;
+
+        int prodId;
+        try {
+            prodId = Integer.parseInt(prodIdInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Product ID must be a number.");
+            return;
+        }
+
+        if (sup.getProducts().searchForProductByID(prodId) != null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "This supplier already has a product with that ID.");
+            return;
+        }
+
+        String priceInput = javax.swing.JOptionPane.showInputDialog(this, "Enter Product Price:");
+        if (priceInput == null) return;
+
+        double price;
+        try {
+            price = Double.parseDouble(priceInput.trim());
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Price must be a valid number.");
+            return;
+        }
+
+        sup.addProduct(new Product(prodName.trim(), price, prodId));
+        javax.swing.JOptionPane.showMessageDialog(this, prodName.trim() + " added to " + sup.getName() + ".");
+    }//GEN-LAST:event_btnAddProductActionPerformed
 
     /**
      * @param args the command line arguments
@@ -418,6 +892,7 @@ public class PeopleGUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddCustomer;
+    private javax.swing.JButton btnAddProduct;
     private javax.swing.JButton btnAddStaff;
     private javax.swing.JButton btnAddSupplier;
     private javax.swing.JButton btnPrintCustomer;
@@ -441,9 +916,6 @@ public class PeopleGUI extends javax.swing.JFrame {
     private javax.swing.JScrollPane scrollCustomers;
     private javax.swing.JScrollPane scrollStaff;
     private javax.swing.JScrollPane scrollSuppliers;
-    private javax.swing.JTextField searchBox;
-    private javax.swing.JTextField searchBox1;
-    private javax.swing.JTextField searchBox2;
     private javax.swing.JPanel staffTab;
     private javax.swing.JPanel suppliersTab;
     private javax.swing.JTable tblCustomers;

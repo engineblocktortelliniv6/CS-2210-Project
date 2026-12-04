@@ -11,11 +11,18 @@ public class AddOrderGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AddOrderGUI.class.getName());
 
+    private OrderCatalogue orderCatalogue;
+    
     /**
      * Creates new form AddOrderGUI
      */
     public AddOrderGUI() {
         initComponents();
+    }
+    
+    public AddOrderGUI(OrderCatalogue orderCatalogue) {
+        this();
+        this.orderCatalogue = orderCatalogue;
     }
 
     /**
@@ -51,8 +58,6 @@ public class AddOrderGUI extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jList1);
 
         jToggleButton1.setText("jToggleButton1");
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         titleLbl.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
         titleLbl.setText("Add New Order");
