@@ -43,8 +43,8 @@ public class OrderMenuGUI extends javax.swing.JFrame {
 
         jScrollPane2 = new javax.swing.JScrollPane();
         orderMenuTable = new javax.swing.JTable();
-        addOrderBtn = new javax.swing.JButton();
-        printOrdersBtn = new javax.swing.JButton();
+        title = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
 
         orderMenuTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -73,48 +73,40 @@ public class OrderMenuGUI extends javax.swing.JFrame {
             orderMenuTable.getColumnModel().getColumn(3).setResizable(false);
         }
 
-        addOrderBtn.setText("Add Order");
-
-        printOrdersBtn.setText("Print Orders");
+        title.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
+        title.setText("Order Menu");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 389, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 389, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(title, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jSeparator1))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
-            .addGroup(layout.createSequentialGroup()
-                .addGap(43, 43, 43)
-                .addComponent(addOrderBtn)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(printOrdersBtn)
-                .addGap(81, 81, 81))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(35, 35, 35)
+                .addContainerGap()
+                .addComponent(title)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 80, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(addOrderBtn)
-                    .addComponent(printOrdersBtn))
-                .addGap(67, 67, 67))
+                .addContainerGap(129, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void addOrderBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addOrderBtnActionPerformed
-        // TODO add your handling code here:
-        new AddOrderGUI().setVisible(true);
-    }//GEN-LAST:event_addOrderBtnActionPerformed
-
-    private void printOrderReportBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_printOrderReportBtnActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_printOrderReportBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -142,9 +134,9 @@ public class OrderMenuGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton addOrderBtn;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JSeparator jSeparator1;
     private javax.swing.JTable orderMenuTable;
-    private javax.swing.JButton printOrdersBtn;
+    private javax.swing.JLabel title;
     // End of variables declaration//GEN-END:variables
 }
