@@ -126,6 +126,7 @@ public class OrderMenuGUI extends javax.swing.JFrame {
 
     private void addOrderBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addOrderBtnActionPerformed
         // TODO add your handling code here:
+        new AddOrderGUI().setVisible(true);
     }//GEN-LAST:event_addOrderBtnActionPerformed
 
     private void printOrderReportBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_printOrderReportBtnActionPerformed
