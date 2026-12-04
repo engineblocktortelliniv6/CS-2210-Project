@@ -7,6 +7,7 @@ public class OrderMenuGUI extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(OrderMenuGUI.class.getName());
 
     private OrderCatalogue orderCatalogue;
+    private PersonCatalogue personCatalogue;
     
     /**
      * Creates new form OrderMenuGUI
@@ -15,9 +16,10 @@ public class OrderMenuGUI extends javax.swing.JFrame {
         initComponents();
     }
     
-    public OrderMenuGUI(OrderCatalogue orderCatalogue) {
+    public OrderMenuGUI(OrderCatalogue orderCatalogue, PersonCatalogue personCatalogue) {
         this();
         this.orderCatalogue = orderCatalogue;
+        this.personCatalogue = personCatalogue;
         refreshTable();
     }
     
@@ -82,7 +84,6 @@ public class OrderMenuGUI extends javax.swing.JFrame {
         addOrderButton.addActionListener(this::addOrderButtonActionPerformed);
 
         printOrdersButton.setText("Print Orders");
-        printOrdersButton.addActionListener(this::printOrdersButtonActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -126,7 +127,7 @@ public class OrderMenuGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void addOrderButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addOrderButtonActionPerformed
-        new AddOrderGUI(orderCatalogue).setVisible(true);
+        new AddOrderGUI(orderCatalogue, personCatalogue).setVisible(true);
     }//GEN-LAST:event_addOrderButtonActionPerformed
 
     private void printOrdersButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_printOrdersButtonActionPerformed

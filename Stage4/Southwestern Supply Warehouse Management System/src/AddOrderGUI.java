@@ -7,6 +7,7 @@ public class AddOrderGUI extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AddOrderGUI.class.getName());
 
     private OrderCatalogue orderCatalogue;
+    private PersonCatalogue personCatalogue;
     
     /**
      * Creates new form AddOrderGUI
@@ -15,9 +16,21 @@ public class AddOrderGUI extends javax.swing.JFrame {
         initComponents();
     }
     
-    public AddOrderGUI(OrderCatalogue orderCatalogue) {
+    public AddOrderGUI(OrderCatalogue orderCatalogue, PersonCatalogue personCatalogue) {
         this();
         this.orderCatalogue = orderCatalogue;
+        this.personCatalogue = personCatalogue;
+        populateNameOfOrdererDropdown();
+    }
+    
+    private void populateNameOfOrdererDropdown() {
+        nameOfOrdererDropdownMenu.removeAllItems();
+        for (int i = 0; i < personCatalogue.getCatalogue().size(); i++ ) {
+            Person p = personCatalogue.get(i);
+            if (p instanceof Staff) {} else {
+                nameOfOrdererDropdownMenu.addItem(p.getName());
+            }
+        }
     }
 
     /**
@@ -59,7 +72,7 @@ public class AddOrderGUI extends javax.swing.JFrame {
 
         orderIDLable.setText("order ID");
 
-        nameOfOrdererDropdownMenu.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        nameOfOrdererDropdownMenu.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 9234" }));
 
         nameOfOrdererLable.setText("name of orderer");
 
