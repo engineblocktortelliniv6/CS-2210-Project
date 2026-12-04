@@ -18,6 +18,18 @@ public class OrderMenuGUI extends javax.swing.JFrame {
     public OrderMenuGUI(OrderCatalogue orderCatalogue) {
         this();
         this.orderCatalogue = orderCatalogue;
+        refreshTable();
+    }
+    
+    private void refreshTable() {
+        javax.swing.table.DefaultTableModel model =
+            (javax.swing.table.DefaultTableModel) orderMenuTable.getModel();
+        model.setRowCount(0);
+        for (int i = 0; i < orderCatalogue.getCatalogue().size(); i++) {
+            Order p = orderCatalogue.getCatalogue().get(i);
+            model.addRow(new Object[] {
+                p.getOrderID(), p.getOrderStatus(), p.getOrderer().getName(), p.getOrderDate()});
+        }
     }
 
     /**
@@ -30,22 +42,36 @@ public class OrderMenuGUI extends javax.swing.JFrame {
     private void initComponents() {
 
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        orderMenuTable = new javax.swing.JTable();
         addOrderBtn = new javax.swing.JButton();
         printOrdersBtn = new javax.swing.JButton();
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        orderMenuTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "ID", "Product Name", "Price"
+                "ID", "Delivery Status", "Orderer", "Date"
             }
-        ));
-        jScrollPane2.setViewportView(jTable1);
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane2.setViewportView(orderMenuTable);
+        if (orderMenuTable.getColumnModel().getColumnCount() > 0) {
+            orderMenuTable.getColumnModel().getColumn(0).setResizable(false);
+            orderMenuTable.getColumnModel().getColumn(1).setResizable(false);
+            orderMenuTable.getColumnModel().getColumn(2).setResizable(false);
+            orderMenuTable.getColumnModel().getColumn(3).setResizable(false);
+        }
 
         addOrderBtn.setText("Add Order");
 
@@ -118,7 +144,7 @@ public class OrderMenuGUI extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton addOrderBtn;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable orderMenuTable;
     private javax.swing.JButton printOrdersBtn;
     // End of variables declaration//GEN-END:variables
 }

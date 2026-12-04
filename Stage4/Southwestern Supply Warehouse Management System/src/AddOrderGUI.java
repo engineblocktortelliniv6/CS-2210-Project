@@ -1,11 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 
 /**
- *
- * @author chene
+ * @author Xavier Cheney
+ * Created on December 2, 2026
  */
 public class AddOrderGUI extends javax.swing.JFrame {
     
