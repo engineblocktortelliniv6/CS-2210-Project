@@ -195,7 +195,7 @@ public class WarehouseGUI extends javax.swing.JFrame {
         }
         String id = javax.swing.JOptionPane.showInputDialog
                 (this, "Enter product ID:");
-        if (id == null);
+        if (id == null) return;
         String price = javax.swing.JOptionPane.showInputDialog
         (this, "Enter product price:");
         if (price == null) {
@@ -228,6 +228,24 @@ public class WarehouseGUI extends javax.swing.JFrame {
  */
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         loadInventory();
+        
+        StringBuilder report = new StringBuilder("=== WAREHOUSE INVENTORY REPORT ===\n\n");
+        int count = warehouse.getProducts().size();
+
+        if (count == 0) {
+            report.append("No products in inventory.");
+        } else {
+            for (int i = 0; i < count; i++) {
+                Product p = warehouse.getProducts().get(i);
+                report.append("Name: ").append(p.getName()).append("\n")
+                      .append("ID: ").append(p.getProductID()).append("\n")
+                      .append("Price: $").append(String.format("%.2f", p.getPrice())).append("\n")
+                      .append("-----------------------------\n");
+            }
+            report.append("Total Products: ").append(count);
+        }
+
+        JOptionPane.showMessageDialog(this, report.toString(), "Inventory Report", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_jButton3ActionPerformed
 /**
  * Makes it possible to search for a specific product by ID
