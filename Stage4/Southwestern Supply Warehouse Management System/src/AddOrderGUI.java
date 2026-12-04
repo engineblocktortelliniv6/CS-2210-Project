@@ -1,3 +1,5 @@
+import java.time.LocalDate;
+
 /**
  * @author Xavier Cheney
  * Created on December 2, 2026
@@ -25,10 +27,11 @@ public class AddOrderGUI extends javax.swing.JFrame {
         this.warehouse = warehouse;
         this.signInStaff = signInStaff;
         setID();
+        setDate();
         populateNameOfOrdererDropdown();
         populateProductToOrderDropdown();
     }
-
+    
     /**
      * Fills the id field so that the user doesn't have to
      * with a value that they're likely to use.
@@ -42,6 +45,16 @@ public class AddOrderGUI extends javax.swing.JFrame {
         }
         largest ++;
         orderIDTextField.setText(String.valueOf(largest));
+    }
+    
+    /**
+     * Fills the date field so that the user doesn't have to
+     * with the current day.
+     * That's the day that I personally think is the most likely the user is going to use.
+     */
+    private void setDate() {
+        String date = LocalDate.now().toString();
+        dateTextField.setText(date);
     }
     
     private void populateNameOfOrdererDropdown() {
