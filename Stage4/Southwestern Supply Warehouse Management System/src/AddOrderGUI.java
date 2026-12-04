@@ -51,8 +51,6 @@ public class AddOrderGUI extends javax.swing.JFrame {
 
         jToggleButton1.setText("jToggleButton1");
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-
         titleLbl.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
         titleLbl.setText("Add New Order");
 
