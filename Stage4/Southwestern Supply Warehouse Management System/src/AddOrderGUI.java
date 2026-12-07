@@ -58,6 +58,9 @@ public class AddOrderGUI extends javax.swing.JFrame {
         dateTextField.setText(date);
     }
     
+    /**
+     * Fills the name of orderer drop-down menu with the list of all suppliers.
+     */
     private void populateNameOfOrdererDropdown() {
         nameOfOrdererDropdownMenu.removeAllItems();
         for (int i = 0; i < personCatalogue.size(); i++ ) {
@@ -68,9 +71,13 @@ public class AddOrderGUI extends javax.swing.JFrame {
         }
     }
     
+    /**
+     * Finds the selected supplier from the person catalogues,
+     * then fills the product to order drop-down menu with
+     * the products that you can order from them.
+     */
     private void populateProductToOrderDropdown() {
         productToOrderDropdownMenu.removeAllItems();
-
         for (int i = 0; i < personCatalogue.size(); i++ ) {
             Person p = personCatalogue.get(i);
             if (p instanceof Supplier) {
@@ -93,7 +100,7 @@ public class AddOrderGUI extends javax.swing.JFrame {
      * Take the information in this object and adds it to the orderCatalogue
      */
     public void addOrder() {
-        int ID = Integer.parseInt(orderIDLable.getText());
+        int ID = Integer.parseInt(orderIDTextField.getText());
 
         String personName = (String) nameOfOrdererDropdownMenu.getSelectedItem();
         Person orderer = personCatalogue.searchForPersonByName(personName);
@@ -108,7 +115,6 @@ public class AddOrderGUI extends javax.swing.JFrame {
             System.out.println("Product not found in warehouse inventory. Add order operation aborted.");
             return;
         }
-
         ProductCatalogue catalogue = new ProductCatalogue();
         catalogue.addProduct(product);
 
