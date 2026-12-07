@@ -40,8 +40,6 @@ public class OrderReporter extends javax.swing.JFrame {
         textArea = new javax.swing.JTextArea();
         titleLabel = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-
         textArea.setEditable(false);
         textArea.setColumns(20);
         textArea.setRows(5);

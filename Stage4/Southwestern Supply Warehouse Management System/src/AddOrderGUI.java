@@ -97,7 +97,7 @@ public class AddOrderGUI extends javax.swing.JFrame {
     }
 
     /**
-     * Take the information in this object and adds it to the orderCatalogue
+     * Take the information in this object and adds it to the orderCatalogue.
      */
     public void addOrder() {
         int ID = Integer.parseInt(orderIDTextField.getText());
