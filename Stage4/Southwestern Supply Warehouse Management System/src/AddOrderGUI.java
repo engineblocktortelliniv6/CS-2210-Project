@@ -39,6 +39,18 @@ public class AddOrderGUI extends javax.swing.JFrame {
         setDate();
         populateNameOfOrdererDropdown();
         populateProductToOrderDropdown();
+        setTitle();
+    }
+    
+    /**
+     * Updates the title to be whatever this menu instance is.
+     */
+    private void setTitle() {
+        if (isUpdateMenuOrAddMenu.equals("add")) {
+            titleLbl.setText("Add Order Menu");
+        } else {
+            titleLbl.setText("Update Order Menu");
+        }
     }
     
     /**
