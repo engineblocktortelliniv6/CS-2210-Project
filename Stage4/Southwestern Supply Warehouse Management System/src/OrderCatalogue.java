@@ -40,6 +40,8 @@ public class OrderCatalogue implements Serializable {
         Order order = searchForOrderByID(orderID);
         if (order != null) {
             orders.remove(order);
+        } else {
+            System.out.println("Order with ID: " + orderID + " already is not in the catalogues, so we can't remove them from the catalogues.");
         }
     }
 

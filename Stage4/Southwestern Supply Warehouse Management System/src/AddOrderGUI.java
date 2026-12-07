@@ -13,6 +13,8 @@ public class AddOrderGUI extends javax.swing.JFrame {
     private Warehouse warehouse;
     private Staff signInStaff;
     private ProductCatalogue productsToOrder;
+    private String isUpdateMenuOrAddMenu;
+    private Order updateMenuOrder;
     
     /**
      * Creates new form AddOrderGUI
@@ -21,12 +23,18 @@ public class AddOrderGUI extends javax.swing.JFrame {
         initComponents();
     }
     
-    public AddOrderGUI(OrderCatalogue orderCatalogue, PersonCatalogue personCatalogue, Warehouse warehouse, Staff signInStaff) {
+    public AddOrderGUI(OrderCatalogue orderCatalogue, PersonCatalogue personCatalogue, Warehouse warehouse, Staff signInStaff, Order updateMenuOrder) {
         this();
         this.orderCatalogue = orderCatalogue;
         this.personCatalogue = personCatalogue;
         this.warehouse = warehouse;
         this.signInStaff = signInStaff;
+        this.updateMenuOrder = updateMenuOrder;
+        if (this.updateMenuOrder == null) {
+            this.isUpdateMenuOrAddMenu = "add";
+        } else {
+            this.isUpdateMenuOrAddMenu = "update";
+        }
         setID();
         setDate();
         populateNameOfOrdererDropdown();
@@ -38,14 +46,20 @@ public class AddOrderGUI extends javax.swing.JFrame {
      * with a value that they're likely to use.
      */
     private void setID() {
-        int largest = orderCatalogue.get(0).getOrderID();
-        for (int i = 0; i < orderCatalogue.getCatalogue().size(); i++ ) {
-            if (orderCatalogue.get(i).getOrderID() > largest) {
-                largest = orderCatalogue.get(i).getOrderID();
+        if (isUpdateMenuOrAddMenu.equals("add")) {
+            orderIDTextField.setEditable(true);
+            int largest = orderCatalogue.get(0).getOrderID();
+            for (int i = 0; i < orderCatalogue.getCatalogue().size(); i++ ) {
+                if (orderCatalogue.get(i).getOrderID() > largest) {
+                    largest = orderCatalogue.get(i).getOrderID();
+                }
             }
+            largest ++;
+            orderIDTextField.setText(String.valueOf(largest));
+        } else {
+            orderIDTextField.setEditable(false);
+            orderIDTextField.setText(String.valueOf(updateMenuOrder.getOrderID()));
         }
-        largest ++;
-        orderIDTextField.setText(String.valueOf(largest));
     }
     
     /**
@@ -120,7 +134,14 @@ public class AddOrderGUI extends javax.swing.JFrame {
 
         String date = dateTextField.getText();
 
+        // construct order from the given information
         Order newOrder = new Order(ID, catalogue, orderer, signInStaff, date);
+        // delete the old order if all we are doing is updating
+        if (isUpdateMenuOrAddMenu.equals("update")) {
+            int IDtoDelete = updateMenuOrder.getOrderID();
+            orderCatalogue.removeOrderByID(IDtoDelete);
+        }
+        // add the new order with the changed/new information
         orderCatalogue.addOrder(newOrder);
         System.out.println("Order " + ID + " has been placed successfully.");
     }
@@ -160,7 +181,7 @@ public class AddOrderGUI extends javax.swing.JFrame {
         jToggleButton1.setText("jToggleButton1");
 
         titleLbl.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
-        titleLbl.setText("Add New Order");
+        titleLbl.setText("Add/Update Order");
 
         orderIDLable.setText("order ID");
 
@@ -187,7 +208,7 @@ public class AddOrderGUI extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(titleLbl, javax.swing.GroupLayout.DEFAULT_SIZE, 273, Short.MAX_VALUE)
+                    .addComponent(titleLbl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jSeparator1)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(6, 6, 6)
@@ -212,7 +233,7 @@ public class AddOrderGUI extends javax.swing.JFrame {
                                     .addComponent(submitButton)
                                     .addComponent(errorMessageLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(0, 0, Short.MAX_VALUE)))))
-                .addContainerGap(121, Short.MAX_VALUE))
+                .addContainerGap(93, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
