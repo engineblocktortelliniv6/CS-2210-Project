@@ -88,6 +88,7 @@ public class OrderMenuGUI extends javax.swing.JFrame {
         addOrderButton.addActionListener(this::addOrderButtonActionPerformed);
 
         printOrdersButton.setText("Print Orders");
+        addOrderButton.addActionListener(this::printOrdersButtonActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);

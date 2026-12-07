@@ -1,7 +1,4 @@
-
-
 /**
- *
  * @author nick
  */
 public class GuiSignIn extends javax.swing.JFrame {
@@ -26,7 +23,6 @@ public class GuiSignIn extends javax.swing.JFrame {
         this.warehouse = warehouse;
         this.orderCatalogue = orderCatalogue;
         this.personCatalogue = personCatalogue;
-        
     }
 
     /**

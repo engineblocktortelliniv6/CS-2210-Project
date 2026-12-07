@@ -30,7 +30,7 @@ public class AddOrderGUI extends javax.swing.JFrame {
         setID();
         setDate();
         populateNameOfOrdererDropdown();
-        populateProductToOrderDropdown();
+        //populateProductToOrderDropdown();
     }
     
     /**
