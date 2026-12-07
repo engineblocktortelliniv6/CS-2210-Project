@@ -30,7 +30,7 @@ public class AddOrderGUI extends javax.swing.JFrame {
         setID();
         setDate();
         populateNameOfOrdererDropdown();
-        //populateProductToOrderDropdown();
+        populateProductToOrderDropdown();
     }
     
     /**
@@ -70,16 +70,21 @@ public class AddOrderGUI extends javax.swing.JFrame {
     
     private void populateProductToOrderDropdown() {
         productToOrderDropdownMenu.removeAllItems();
-        String nameOfOrderer = (String) nameOfOrdererDropdownMenu.getSelectedItem();
-        for (int i = 0; i < orderCatalogue.size(); i++ ) {
-            Person p = orderCatalogue.get(i).getOrderer();
-            if (p.getName().equals(nameOfOrderer)) {
+
+        for (int i = 0; i < personCatalogue.size(); i++ ) {
+            Person p = personCatalogue.get(i);
+            if (p instanceof Supplier) {
                 Supplier s = (Supplier) p;
-                productsToOrder = s.getProducts();
-                for (int j = 0; j < productsToOrder.size(); i++ ) {
-                    productToOrderDropdownMenu.addItem(productsToOrder.get(j).getName());
+                System.out.println("personCatalogue.get(i).getName(): " + s.getName());
+                String nameOfOrderer = (String) nameOfOrdererDropdownMenu.getSelectedItem();
+                System.out.println("nameOfOrderer: " + nameOfOrderer);
+                if (s.getName().equals(nameOfOrderer)) {
+                    productsToOrder = s.getProducts();
+                    for (int j = 0; j < productsToOrder.size(); j++ ) {
+                        productToOrderDropdownMenu.addItem(productsToOrder.get(j).getName());
+                        System.out.println("productsToOrder.get(j).getName(): " + productsToOrder.get(j).getName());
+                    }
                 }
-                break;
             }
         }
     }
@@ -154,6 +159,7 @@ public class AddOrderGUI extends javax.swing.JFrame {
         orderIDLable.setText("order ID");
 
         nameOfOrdererDropdownMenu.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 9234" }));
+        nameOfOrdererDropdownMenu.addActionListener(this::nameOfOrdererDropdownMenuActionPerformed);
 
         nameOfOrdererLable.setText("name of orderer");
 
@@ -243,6 +249,10 @@ public class AddOrderGUI extends javax.swing.JFrame {
         addOrder();
         this.setVisible(false);
     }//GEN-LAST:event_submitButtonActionPerformed
+
+    private void nameOfOrdererDropdownMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nameOfOrdererDropdownMenuActionPerformed
+        populateProductToOrderDropdown();
+    }//GEN-LAST:event_nameOfOrdererDropdownMenuActionPerformed
 
     /**
      * @param args the command line arguments
