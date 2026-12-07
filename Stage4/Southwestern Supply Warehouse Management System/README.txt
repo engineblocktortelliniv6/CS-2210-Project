@@ -5,7 +5,7 @@
     2. Double-click SouthwesternSupplyWMS.jar to launch the application.
 
     Option 2: compile yourself
-    1. Open a terminal and navigate into the src folder:
+    1. Open a terminal window and navigate into the src folder
     2. Run the command "javac Main.java"
     3. Run the application with "java Main"
 
