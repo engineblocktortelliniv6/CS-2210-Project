@@ -264,7 +264,7 @@ public class WarehouseGUI extends javax.swing.JFrame {
         Product product = warehouse.searchForProductByID(productIDInput);
         if (product != null) {
             JOptionPane.showMessageDialog(this, "Product: " + product.getName()
-          + "\nID: " + product.getProductID() + "\nPrice: $" + product.getPrice());
+          + "ID: " + product.getProductID() + "Price: $" + product.getPrice());
         }
         else {
             JOptionPane.showMessageDialog(this, "Product not found");
@@ -298,7 +298,7 @@ public class WarehouseGUI extends javax.swing.JFrame {
         Product product = warehouse.searchForProductByName(name); 
         if (product != null) {
             JOptionPane.showMessageDialog(this, "Product: " + product.getName()
-          + "\nID: " + product.getProductID() + "\nPrice: $" + product.getPrice());
+          + "ID: " + product.getProductID() + "Price: $" + product.getPrice());
         }
         else {
             JOptionPane.showMessageDialog(this, "Product not found");
